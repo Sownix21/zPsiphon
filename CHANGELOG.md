@@ -1,15 +1,22 @@
 # Changelog
 
-All notable changes to **xPsiphon** are documented in this file.
+All notable changes to **zPsiphon** are documented in this file.
 
 [فارسی](CHANGELOG.fa.md) | English
 
 ---
 
+## 2.2.0 — 2026-11-27
+
+- Renamed the manager, commands, services, and update source for the zPsiphon fork.
+- Autostart restores the manually selected locations. The panel, CLI, and API share the selection, including an empty list.
+- Both services recreate their runtime directories at boot. The installer migrates standard legacy services.
+- Added Brazil on SOCKS 1109 and HTTP 8109. The location list displays dated Psiphon region reports and identifies legacy regions when no report is available.
+
 ## [2.1.0] — 2026-09-11
 
 This release adds a **JSON HTTP API** and **multi-distribution installer
-support**, so xPsiphon runs on more than Ubuntu and can be controlled
+support**, so zPsiphon runs on more than Ubuntu and can be controlled
 programmatically. No new dependencies.
 
 ### Added
@@ -42,10 +49,10 @@ programmatically. No new dependencies.
 - **API authentication** — a token generated on first use and stored in
   `/etc/psiphon/api-token` with `0600` permissions. Accepted as
   `Authorization: Bearer`, `X-Api-Token`, or `?token=`. Comparison is
-  constant-time. `XPSIPHON_API_TOKEN` overrides the file.
-- **API service management** — `xp api serve` (foreground) and
-  `sudo xp api start|stop|restart|status` (systemd service
-  `xpsiphon-api.service`), plus an `A) API server` entry in the panel. The API
+  constant-time. `ZPSIPHON_API_TOKEN` overrides the file.
+- **API service management** — `zp api serve` (foreground) and
+  `sudo zp api start|stop|restart|status` (systemd service
+  `zpsiphon-api.service`), plus an `A) API server` entry in the panel. The API
   binds to `127.0.0.1:8900` by default (loopback only).
 - Per-endpoint hardening: a 64 KiB request-body limit and clear `400`/`401`/
   `403`/`404`/`413` responses.
@@ -56,10 +63,10 @@ programmatically. No new dependencies.
   those families attempts a versioned one (`python39` on dnf/yum, `python311`
   on zypper), exposing it as `python3` in `/usr/local/bin` (with `hash -r` so
   the same shell does not keep the stale path).
-- **`sudo xp ...` works on RHEL-family distros** — RHEL, AlmaLinux, Rocky and
+- **`sudo zp ...` works on RHEL-family distros** — RHEL, AlmaLinux, Rocky and
   CentOS use a sudo `secure_path` without `/usr/local/bin`, so the documented
   commands failed there with "command not found". The installer now adds
-  `/usr/bin/xpsiphon` and `/usr/bin/xp` aliases (and uninstall removes them).
+  `/usr/bin/zpsiphon` and `/usr/bin/zp` aliases (and uninstall removes them).
 - **Manager runs on the interpreter the installer picked** — on openSUSE Leap,
   sudo resolves `python3` to the old 3.6 even after the shim, so the installed
   manager now carries the resolved interpreter path in its shebang.
@@ -125,7 +132,7 @@ patch → re-attack verification) found and fixed seven issues. Full details in
 - **systemd sandboxing for both units.** `NoNewPrivileges`,
   `ProtectSystem=strict`, `ProtectHome`, `MemoryDenyWriteExecute`,
   `RestrictSUIDSGID`, kernel-protection flags and a bounded `ReadWritePaths`
-  are now written into `xpsiphon.service` and `xpsiphon-api.service`. Verified
+  are now written into `zpsiphon.service` and `zpsiphon-api.service`. Verified
   on a SELinux-Enforcing server that tunnels still start and connect under the
   sandbox (HTTP 204, 92 ms). `PrivateTmp` stays off so systemd-started tunnels
   share the same data root as CLI-started ones.
@@ -140,12 +147,12 @@ patch → re-attack verification) found and fixed seven issues. Full details in
 
 - The **multi-distribution compatibility** work was proposed by
   [@mohammadaz2](https://github.com/mohammadaz2) in
-  [PR #1](https://github.com/IzumiRain/xPsiphon/pull/1). The direction was
+  [PR #1](https://github.com/Sownix21/zPsiphon/pull/1). The direction was
   adopted, but that patch was not merged as-is: it configured `GOGC=50` and
   `GOMEMLIMIT=45MiB` as mandatory defaults on every install without
   benchmarking, and its Alpine path could not actually run (the installer needs
   `bash`, which Alpine does not ship by default). The feature was reimplemented
-  on top of the current code base, with `XPSIPHON_GOGC`/`XPSIPHON_GOMEMLIMIT`
+  on top of the current code base, with `ZPSIPHON_GOGC`/`ZPSIPHON_GOMEMLIMIT`
   supported as explicit **opt-in** overrides rather than forced defaults.
   Thanks for the original idea and the push in this direction.
 
@@ -162,17 +169,17 @@ custom ports, or running tunnels.
 - **7 new country locations** — `AU`, `ES`, `ID`, `IE`, `LT`, `RS`, `SG`.
   The full country list is now **28 egress regions** plus `AUTO`.
 - **Customizable per-location ports** — change a location's SOCKS/HTTP port from
-  the CLI (`sudo xp port US --socks 1201 --http 8201`) or from the panel
+  the CLI (`sudo zp port US --socks 1201 --http 8201`) or from the panel
   (`p) Change location port`). Conflicting or out-of-range ports are rejected.
-- **In-place update** — `sudo xp update` (and `u)` in the panel) updates
-  xPsiphon **without disrupting a running setup**: existing configs and custom
+- **In-place update** — `sudo zp update` (and `u)` in the panel) updates
+  zPsiphon **without disrupting a running setup**: existing configs and custom
   ports are kept, the core binary is not re-downloaded, running tunnels are not
   stopped, and only new location configs are added.
-- **Uninstall** — `sudo xp uninstall` (and `x)` in the panel) cleanly removes
+- **Uninstall** — `sudo zp uninstall` (and `x)` in the panel) cleanly removes
   the commands, the `systemd` service, and runtime directories. `--purge` also
   removes configs and the binary; `--yes` skips the confirmation prompt.
-- **`version` command** — `xp version` prints the installed version, which is
-  also shown in the panel header and in `xp doctor`.
+- **`version` command** — `zp version` prints the installed version, which is
+  also shown in the panel header and in `zp doctor`.
 
 ### Changed
 
@@ -189,7 +196,7 @@ custom ports, or running tunnels.
 - `BG` (Bulgaria) and `EE` (Estonia) are kept as **legacy** locations for
   backward compatibility, but were **not** in the current live region set. They
   are harmless if unused and can be deleted safely.
-- `sudo xp update` fetches from GitHub `main`. Until this release is on `main`,
+- `sudo zp update` fetches from GitHub `main`. Until this release is on `main`,
   existing users should update with the one-line installer (which is
   non-disruptive in the same way).
 
@@ -202,7 +209,7 @@ First public release.
 ### Added
 
 - One-line bootstrap installer for a fresh Ubuntu server: installs the Psiphon
-  tunnel core, the `xpsiphon` manager, the short `xp` alias, and generated
+  tunnel core, the `zpsiphon` manager, the short `zp` alias, and generated
   location configs.
 - Dependency-free Python 3 management panel (interactive TUI).
 - `AUTO` location plus 21 country locations, each on its own SOCKS/HTTP ports so
@@ -214,6 +221,6 @@ First public release.
 - Optional `systemd` autostart at boot.
 - English and Persian documentation.
 
-[2.1.0]: https://github.com/IzumiRain/xPsiphon
-[2.0.0]: https://github.com/IzumiRain/xPsiphon
-[1.0.0]: https://github.com/IzumiRain/xPsiphon
+[2.1.0]: https://github.com/Sownix21/zPsiphon
+[2.0.0]: https://github.com/Sownix21/zPsiphon
+[1.0.0]: https://github.com/Sownix21/zPsiphon

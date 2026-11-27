@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌧️ xPsiphon
+# 🌧️ zPsiphon
 
 <div dir="rtl">
 
@@ -12,11 +12,11 @@
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-2.1.0-2ea043?style=flat-square)](CHANGELOG.fa.md)
+[![Version](https://img.shields.io/badge/version-2.2.0-2ea043?style=flat-square)](CHANGELOG.fa.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Ubuntu%20%2F%20Linux-e95420?style=flat-square)](#%EF%B8%8F-قدم-۱--تهیه-یک-سرور)
 [![Dependencies](https://img.shields.io/badge/python-3.8%2B%20(بدون%20نیاز%20به%20pip)-ffd343?style=flat-square)](#)
-[![Locations](https://img.shields.io/badge/locations-AUTO%20%2B%2028%20countries-8957e5?style=flat-square)](#-لوکیشن%E2%80%8Cها-و-پورت%E2%80%8Cها)
+[![Locations](https://img.shields.io/badge/locations-AUTO%20%2B%2029%20countries-8957e5?style=flat-square)](#-لوکیشن%E2%80%8Cها-و-پورت%E2%80%8Cها)
 
 </div>
 
@@ -24,11 +24,11 @@
 
 <div dir="rtl">
 
-## 💡 xPsiphon چیست؟
+## 💡 zPsiphon چیست؟
 
-**xPsiphon یک سرور لینوکس را به مجموعه‌ای از پروکسی‌های Psiphon تبدیل می‌کند که می‌توانید همه را از یک منوی ساده مدیریت و کنترل کنید.**
+**zPsiphon یک سرور لینوکس را به مجموعه‌ای از پروکسی‌های Psiphon تبدیل می‌کند که می‌توانید همه را از یک منوی ساده مدیریت و کنترل کنید.**
 
-‏Psiphon یک ابزار رایگان است که ترافیک اینترنت شما را از طریق سرورهایی در سراسر جهان تونل می‌کند. xPsiphon روی سرور لینوکسی شما **برای هر کشور یک تونل Psiphon اختصاصی** اجرا می‌کند — همگی به‌صورت هم‌زمان و هرکدام روی پورت مجزای خود — و یک پنل ساده و کاربردی برای روشن (Start)، خاموش (Stop)، مشاهده وضعیت و تست آن‌ها در اختیارتان قرار می‌دهد.
+‏Psiphon یک ابزار رایگان است که ترافیک اینترنت شما را از طریق سرورهایی در سراسر جهان تونل می‌کند. zPsiphon روی سرور لینوکسی شما **برای هر کشور یک تونل Psiphon اختصاصی** اجرا می‌کند — همگی به‌صورت هم‌زمان و هرکدام روی پورت مجزای خود — و یک پنل ساده و کاربردی برای روشن (Start)، خاموش (Stop)، مشاهده وضعیت و تست آن‌ها در اختیارتان قرار می‌دهد.
 
 برای کار با آن **نیازی نیست** متخصص باشید. اگر بتوانید یک دستور را کپی و پیست (Paste) کنید، به‌راحتی می‌توانید آن را نصب کنید. تمامی مراحل زیر گام‌به‌گام و برای افراد مبتدی نوشته شده‌اند.
 
@@ -36,7 +36,7 @@
 
 **از اینجا شروع کنید (گام‌به‌گام)**
 - [قدم ۱ — تهیه یک سرور](#%EF%B8%8F-قدم-۱--تهیه-یک-سرور)
-- [قدم ۲ — نصب xPsiphon](#-قدم-۲--نصب-xpsiphon)
+- [قدم ۲ — نصب zPsiphon](#-قدم-۲--نصب-zpsiphon)
 - [قدم ۳ — اجرای یک لوکیشن](#%EF%B8%8F-قدم-۳--اجرای-یک-لوکیشن)
 
 **استفاده روزمره**
@@ -95,14 +95,14 @@ ssh root@YOUR_SERVER_IP
 
 به‌محض مشاهده خط فرمان سرور، به قدم دوم بروید.
 
-## 📥 قدم ۲ — نصب xPsiphon
+## 📥 قدم ۲ — نصب zPsiphon
 
 این دستور را کپی کنید، در ترمینال سرور خود پیست نمایید و کلید Enter را بزنید:
 
 </div>
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/IzumiRain/xPsiphon/main/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/Sownix21/zPsiphon/main/install.sh)
 ```
 
 <div dir="rtl">
@@ -111,8 +111,8 @@ bash <(curl -fsSL https://raw.githubusercontent.com/IzumiRain/xPsiphon/main/inst
 
 - ✅ در صورت نیاز بسته‌های `curl`، `ca-certificates` و `python3` را نصب می‌کند
 - ✅ موتور هسته Psiphon را دانلود می‌کند
-- ✅ دستور اصلی `xpsiphon` **و** میانبر کوتاه `xp` را نصب می‌کند
-- ✅ تمامی فایل‌های کانفیگ لوکیشن‌ها را می‌سازد (حالت خودکار `AUTO` + ۲۸ کشور مختلف)
+- ✅ دستور اصلی `zpsiphon` **و** میانبر کوتاه `zp` را نصب می‌کند
+- ✅ تمامی فایل‌های کانفیگ لوکیشن‌ها را می‌سازد (حالت خودکار `AUTO` + ۲۹ کشور مختلف)
 - ✅ دایرکتوری‌های لاگ، داده‌ها و run را آماده‌سازی می‌کند
 
 پس از پایان نصب، با دستورات زیر از درستی کارکرد آن اطمینان حاصل کنید:
@@ -120,13 +120,13 @@ bash <(curl -fsSL https://raw.githubusercontent.com/IzumiRain/xPsiphon/main/inst
 </div>
 
 ```bash
-xp version      # باید چاپ کند: xPsiphon 2.1.0
-xp doctor       # باید خطوط سبز رنگ OK را نمایش دهد
+zp version      # باید چاپ کند: zPsiphon 2.2.0
+zp doctor       # باید خطوط سبز رنگ OK را نمایش دهد
 ```
 
 <div dir="rtl">
 
-> 💡 **می‌خواهید با هر بار روشن شدن سرور، سرویس‌ها به‌صورت خودکار اجرا شوند؟** پارامتر `--enable-autostart` را به انتهای دستور نصب اضافه کنید، یا بعداً هر زمان خواستید دستور `sudo xp autostart on` را اجرا نمایید.
+> 💡 **می‌خواهید با هر بار روشن شدن سرور، سرویس‌ها به‌صورت خودکار اجرا شوند؟** پارامتر `--enable-autostart` را به انتهای دستور نصب اضافه کنید، یا بعداً هر زمان خواستید دستور `sudo zp autostart on` را اجرا نمایید.
 
 ## ▶️ قدم ۳ — اجرای یک لوکیشن
 
@@ -135,7 +135,7 @@ xp doctor       # باید خطوط سبز رنگ OK را نمایش دهد
 </div>
 
 ```bash
-sudo xp start AUTO
+sudo zp start AUTO
 ```
 
 <div dir="rtl">
@@ -145,7 +145,7 @@ sudo xp start AUTO
 </div>
 
 ```bash
-xp status
+zp status
 ```
 
 <div dir="rtl">
@@ -155,9 +155,9 @@ xp status
 </div>
 
 ```bash
-sudo xp start US      # ایالات متحده آمریکا
-sudo xp start DE      # آلمان
-sudo xp start all     # اجرای هم‌زمان تمام لوکیشن‌ها
+sudo zp start US      # ایالات متحده آمریکا
+sudo zp start DE      # آلمان
+sudo zp start all     # اجرای هم‌زمان تمام لوکیشن‌ها
 ```
 
 <div dir="rtl">
@@ -180,7 +180,7 @@ US    →  SOCKS 127.0.0.1:1101   |  HTTP 127.0.0.1:8101
 </div>
 
 ```bash
-xp
+zp
 ```
 
 <div dir="rtl">
@@ -197,10 +197,10 @@ xp
 - 🧱 وضعیت فایروال و پورت‌های باز را بررسی کنید
 - 📶 تست پینگ و سرعت دانلود بگیرید
 - 🩺 بررسی‌های سلامت سیستم (Doctor) را اجرا کنید
-- ⬆️ برنامه xPsiphon را به‌روزرسانی نمایید
-- 🗑️ برنامه xPsiphon را حذف کنید
+- ⬆️ برنامه zPsiphon را به‌روزرسانی نمایید
+- 🗑️ برنامه zPsiphon را حذف کنید
 
-دستورات `xpsiphon` و `xp` کاملاً یکسان هستند — از هرکدام که راحت‌تر هستید استفاده کنید.
+دستورات `zpsiphon` و `zp` کاملاً یکسان هستند — از هرکدام که راحت‌تر هستید استفاده کنید.
 
 ## ⌨️ جدول دستورات سریع
 
@@ -208,34 +208,34 @@ xp
 
 | دستور | عملکرد |
 | --- | --- |
-| `xp` | باز کردن پنل تعاملی |
-| `xp status` | نمایش وضعیت سرور و تمامی نمونه‌های فعال Psiphon |
-| `xp locations` | فهرست تمام لوکیشن‌ها، پورت‌ها و مسیر فایل‌های کانفیگ |
-| `sudo xp start AUTO` | روشن کردن لوکیشن خودکار (Auto) |
-| `sudo xp start US` | روشن کردن یک لوکیشن کشوری خاص |
-| `sudo xp start all` | روشن کردن هم‌زمان تمامی لوکیشن‌ها |
-| `sudo xp stop US` | خاموش کردن یک لوکیشن خاص |
-| `sudo xp stop all` | خاموش کردن تمامی لوکیشن‌ها |
-| `sudo xp restart US` | راه‌اندازی مجدد (Restart) یک لوکیشن |
-| `xp logs US` | نمایش آخرین خطوط لاگ یک لوکیشن |
-| `xp logs US -f` | مشاهده لاگ زنده و لحظه‌ای لوکیشن |
-| `sudo xp port US --socks 1201 --http 8201` | تغییر پورت‌های یک لوکیشن |
-| `xp firewall` | بررسی پورت‌های محلی و قوانین فایروال UFW/firewalld |
-| `xp ports` | دستور معادل برای `xp firewall` |
-| `xp test` | تست پینگ و سرعت تمام لوکیشن‌های در حال اجرا |
-| `xp test AUTO` | تست یک لوکیشن خاص |
-| `xp speed US` | دستور معادل برای `xp test US` |
-| `xp doctor` | بررسی پیش‌نیازها و سلامت کلی نصب |
-| `sudo xp autostart on` / `off` | فعال / غیرفعال کردن اجرای خودکار هنگام بوت سیستم |
-| `xp autostart status` | مشاهده وضعیت اجرای خودکار هنگام بوت |
-| `sudo xp api start` | نصب و راه‌اندازی سرویس سیستمی HTTP API |
-| `xp api status` | نمایش وضعیت API، آدرس شبکه و دستور تست نمونه |
-| `xp api serve` | اجرای API در پیش‌زمینه (بدون systemd) |
-| `sudo xp api stop` | متوقف‌سازی و حذف سرویس API |
-| `sudo xp update` | به‌روزرسانی درجا (بدون تغییر کانفیگ‌ها و بدون قطعی تونل‌ها) |
-| `sudo xp uninstall` | حذف xPsiphon (حفظ فایل‌های کانفیگ و باینری هسته) |
-| `sudo xp uninstall --purge` | حذف **کامل همه فایل‌ها** |
-| `xp version` | نمایش نسخه فعلی نصب‌شده |
+| `zp` | باز کردن پنل تعاملی |
+| `zp status` | نمایش وضعیت سرور و تمامی نمونه‌های فعال Psiphon |
+| `zp locations` | فهرست تمام لوکیشن‌ها، پورت‌ها و مسیر فایل‌های کانفیگ |
+| `sudo zp start AUTO` | روشن کردن لوکیشن خودکار (Auto) |
+| `sudo zp start US` | روشن کردن یک لوکیشن کشوری خاص |
+| `sudo zp start all` | روشن کردن هم‌زمان تمامی لوکیشن‌ها |
+| `sudo zp stop US` | خاموش کردن یک لوکیشن خاص |
+| `sudo zp stop all` | خاموش کردن تمامی لوکیشن‌ها |
+| `sudo zp restart US` | راه‌اندازی مجدد (Restart) یک لوکیشن |
+| `zp logs US` | نمایش آخرین خطوط لاگ یک لوکیشن |
+| `zp logs US -f` | مشاهده لاگ زنده و لحظه‌ای لوکیشن |
+| `sudo zp port US --socks 1201 --http 8201` | تغییر پورت‌های یک لوکیشن |
+| `zp firewall` | بررسی پورت‌های محلی و قوانین فایروال UFW/firewalld |
+| `zp ports` | دستور معادل برای `zp firewall` |
+| `zp test` | تست پینگ و سرعت تمام لوکیشن‌های در حال اجرا |
+| `zp test AUTO` | تست یک لوکیشن خاص |
+| `zp speed US` | دستور معادل برای `zp test US` |
+| `zp doctor` | بررسی پیش‌نیازها و سلامت کلی نصب |
+| `sudo zp autostart on` / `off` | فعال / غیرفعال کردن اجرای خودکار هنگام بوت سیستم |
+| `zp autostart status` | مشاهده وضعیت اجرای خودکار هنگام بوت |
+| `sudo zp api start` | نصب و راه‌اندازی سرویس سیستمی HTTP API |
+| `zp api status` | نمایش وضعیت API، آدرس شبکه و دستور تست نمونه |
+| `zp api serve` | اجرای API در پیش‌زمینه (بدون systemd) |
+| `sudo zp api stop` | متوقف‌سازی و حذف سرویس API |
+| `sudo zp update` | به‌روزرسانی درجا (بدون تغییر کانفیگ‌ها و بدون قطعی تونل‌ها) |
+| `sudo zp uninstall` | حذف zPsiphon (حفظ فایل‌های کانفیگ و باینری هسته) |
+| `sudo zp uninstall --purge` | حذف **کامل همه فایل‌ها** |
+| `zp version` | نمایش نسخه فعلی نصب‌شده |
 
 <div dir="rtl">
 
@@ -272,13 +272,14 @@ FR SOCKS 1091 / HTTP 8091     IE SOCKS 1105 / HTTP 8105
 GB SOCKS 1092 / HTTP 8092     LT SOCKS 1106 / HTTP 8106
 IN SOCKS 1093 / HTTP 8093     RS SOCKS 1107 / HTTP 8107
 IT SOCKS 1094 / HTTP 8094     SG SOCKS 1108 / HTTP 8108
+BR SOCKS 1109 / HTTP 8109
 ```
 
 <div dir="rtl">
 
-فهرست این کشورها (**۲۸ منطقه خروجی Egress Region**) مستقیماً با **کلاینت زنده و فعال Psiphon** راستی‌آزمایی شده است — دقیقاً همان مجموعه `AvailableEgressRegions` که هسته `psiphon-tunnel-core` روی همین کانال ارتباطی اعلام می‌کند.
+دستور `zp locations` آخرین گزارش تاریخ‌دار `AvailableEgressRegions` را از لاگ‌های اخیر همین سرور نمایش می‌دهد. وضعیت **Listed** یعنی هستهٔ سایفون سروری برای آن کشور پیدا کرده است. برای آزمایش عبور ترافیک از یک تونل فعال، مثلاً برزیل، دستور `zp test BR --no-speed` را اجرا کنید. اگر گزارشی موجود نیست، ابتدا `AUTO` را روشن کنید و دوباره فهرست را ببینید.
 
-> 🧩 **لوکیشن‌های قدیمی (Legacy):** کدهای `BG` (بلغارستان) و `EE` (استونی) صرفاً جهت سازگاری با نسخه‌های گذشته نگه داشته شده‌اند اما در حال حاضر در سرورهای فعال سایفون موجود نیستند. در صورت استفاده نشدن کاملاً بی‌خطرند (لوکیشنی که سروری برای آن نباشد صرفاً وصل نمی‌شود). برای حذف آن‌ها می‌توانید فایل‌های `/etc/psiphon/configs/psiphon.BG.config` و `/etc/psiphon/configs/psiphon.EE.config` را پاک کنید.
+کانفیگ‌های استونی (`EE`) و بلغارستان (`BG`) برای سازگاری حفظ شده‌اند. هیچ‌کدام در فهرست اولیهٔ سایفون در ۲۶ نوامبر ۲۰۲۶ نبودند. اگر وضعیت **Unlisted** را می‌بینید، یک کشور موجود یا `AUTO` را انتخاب کنید. کانفیگ کشور ثابت به کشور دیگری تغییر مسیر نمی‌دهد.
 
 > 🔒 **پایداری شماره پورت‌ها در تمام به‌روزرسانی‌ها:** لوکیشن‌های جدید در آپدیت‌ها همواره اولین پورت‌های آزاد بعدی را استفاده می‌کنند و پورت‌های موجود جابه‌جا نمی‌شوند؛ بنابراین رول‌های فایروال شما دست‌نخورده باقی مانده و همیشه کار خواهند کرد.
 
@@ -289,18 +290,18 @@ IT SOCKS 1094 / HTTP 8094     SG SOCKS 1108 / HTTP 8108
 </div>
 
 ```bash
-sudo xp port GB --socks 1201 --http 8201
-sudo xp port GB --socks 1201          # فقط پورت SOCKS تغییر می‌کند و HTTP دست‌نخورده می‌ماند
+sudo zp port GB --socks 1201 --http 8201
+sudo zp port GB --socks 1201          # فقط پورت SOCKS تغییر می‌کند و HTTP دست‌نخورده می‌ماند
 ```
 
 <div dir="rtl">
 
-همچنین می‌توانید این کار را از درون پنل تعاملی با کلید `p) Change location port` انجام دهید. xPsiphon از انتخاب پورت‌های متداخل یا خارج از محدوده استاندارد جلوگیری می‌کند. در صورتی که آن لوکیشن روشن باشد، برای اعمال پورت‌های جدید باید یک‌بار آن را ری‌استارت کنید:
+همچنین می‌توانید این کار را از درون پنل تعاملی با کلید `p) Change location port` انجام دهید. zPsiphon از انتخاب پورت‌های متداخل یا خارج از محدوده استاندارد جلوگیری می‌کند. در صورتی که آن لوکیشن روشن باشد، برای اعمال پورت‌های جدید باید یک‌بار آن را ری‌استارت کنید:
 
 </div>
 
 ```bash
-sudo xp restart GB
+sudo zp restart GB
 ```
 
 <div dir="rtl">
@@ -312,8 +313,8 @@ sudo xp restart GB
 </div>
 
 ```text
-/var/log/xpsiphon/psiphon.AUTO.log
-/var/log/xpsiphon/psiphon.US.log
+/var/log/zpsiphon/psiphon.AUTO.log
+/var/log/zpsiphon/psiphon.US.log
 ```
 
 <div dir="rtl">
@@ -323,8 +324,8 @@ sudo xp restart GB
 </div>
 
 ```bash
-xp logs AUTO       # مشاهده آخرین خطوط لاگ
-xp logs US -f      # مشاهده زنده لاگ‌ها (با کلیدهای Ctrl-C متوقف می‌شود)
+zp logs AUTO       # مشاهده آخرین خطوط لاگ
+zp logs US -f      # مشاهده زنده لاگ‌ها (با کلیدهای Ctrl-C متوقف می‌شود)
 ```
 
 <div dir="rtl">
@@ -336,7 +337,7 @@ xp logs US -f      # مشاهده زنده لاگ‌ها (با کلیدهای Ct
 </div>
 
 ```bash
-xp firewall
+zp firewall
 ```
 
 <div dir="rtl">
@@ -354,9 +355,9 @@ xp firewall
 </div>
 
 ```bash
-xp test           # تست عملکرد تمامی لوکیشن‌های فعال
-xp test AUTO      # تست لوکیشن اتوماتیک
-xp speed US       # میانبر برای: xp test US
+zp test           # تست عملکرد تمامی لوکیشن‌های فعال
+zp test AUTO      # تست لوکیشن اتوماتیک
+zp speed US       # میانبر برای: zp test US
 ```
 
 <div dir="rtl">
@@ -368,10 +369,10 @@ xp speed US       # میانبر برای: xp test US
 </div>
 
 ```bash
-xp test AUTO --no-speed
-xp test US --timeout 30
-xp test AUTO --url https://www.gstatic.com/generate_204
-xp test AUTO --speed-url https://speed.cloudflare.com/__down?bytes=1048576
+zp test AUTO --no-speed
+zp test US --timeout 30
+zp test AUTO --url https://www.gstatic.com/generate_204
+zp test AUTO --speed-url https://speed.cloudflare.com/__down?bytes=1048576
 ```
 
 <div dir="rtl">
@@ -380,33 +381,38 @@ xp test AUTO --speed-url https://speed.cloudflare.com/__down?bytes=1048576
 
 ## 🔁 اجرای خودکار هنگام بوت (Autostart)
 
-برنامه xPsiphon می‌تواند با بالا آمدن و ریبوت سرور، تمام لوکیشن‌های کانفیگ‌شده را خودکار راه‌اندازی کند:
+ابتدا لوکیشن‌های دلخواه را روشن و سپس اجرای خودکار را فعال کنید. پس از ریبوت فقط همان انتخاب‌ها بازیابی می‌شوند. از آن پس روشن یا خاموش کردن لوکیشن در پنل، خط فرمان یا API فهرست ذخیره‌شده را به‌روزرسانی می‌کند. اگر فهرست خالی باشد هیچ تونلی اجرا نمی‌شود. دستور `sudo zp autostart off` بازیابی هنگام بوت را غیرفعال می‌کند و فهرست انتخاب‌ها را نگه می‌دارد. مسیر پیش‌فرض فهرست `/etc/psiphon/configs/zpsiphon-enabled.json` است.
+
+**مهاجرت از xPsiphon:** نصب‌کنندهٔ همین فورک را اجرا کنید. هنگام اولین تغییر انتخاب یا فعال‌سازی اجرای خودکار، لوکیشن‌های در حال اجرا یک بار ثبت می‌شوند. نسخهٔ قبلی انتخاب دستی را ذخیره نمی‌کرد؛ با `zp autostart status` فهرست را ببینید و با `zp start CODE` یا `zp stop CODE` آن را اصلاح کنید. نصب‌کننده سرویس بوت فعال و سرویس استاندارد API را منتقل می‌کند. هنگام انتقال ممکن است اتصال API برای مدتی کوتاه قطع شود. کانفیگ‌ها، پورت‌ها و توکن موجود حفظ می‌شوند. پس از ارتقا از فرمان‌های جدید استفاده کنید و متغیرهای مسیر سفارشی را با پیشوند `ZPSIPHON_` تنظیم کنید.
 
 </div>
 
 ```bash
-sudo xp autostart on       # فعال‌سازی اجرای خودکار هنگام بوت
-sudo xp autostart off      # غیرفعال‌سازی
-xp autostart status        # مشاهده وضعیت فعال بودن
-systemctl status xpsiphon.service
+sudo zp start DE
+sudo zp start US
+sudo zp autostart on
+zp autostart status        # DE, US
+sudo zp stop US            # در بوت بعدی فقط DE اجرا می‌شود
+zp autostart status
+systemctl status zpsiphon.service
 ```
 
 <div dir="rtl">
 
 ## 🔌 HTTP API
 
-تمام قابلیت‌هایی که در پنل ترمینالی وجود دارد از طریق یک وب‌سرویس سبک مبتنی بر JSON و HTTP نیز در دسترس است؛ بنابراین می‌توانید xPsiphon را از طریق اسکریپت‌ها، داشبوردهای تحت وب یا سایر اپلیکیشن‌ها کنترل کنید. این API تنها با کتابخانه استاندارد پایتون پیاده‌سازی شده و نیازی به هیچ وابستگی یا کتابخانه اضافه‌ای ندارد.
+تمام قابلیت‌هایی که در پنل ترمینالی وجود دارد از طریق یک وب‌سرویس سبک مبتنی بر JSON و HTTP نیز در دسترس است؛ بنابراین می‌توانید zPsiphon را از طریق اسکریپت‌ها، داشبوردهای تحت وب یا سایر اپلیکیشن‌ها کنترل کنید. این API تنها با کتابخانه استاندارد پایتون پیاده‌سازی شده و نیازی به هیچ وابستگی یا کتابخانه اضافه‌ای ندارد.
 
 ### راه‌اندازی
 
 </div>
 
 ```bash
-sudo xp api start          # نصب و اجرا به‌صورت سرویس سیستمی systemd (روش پیشنهادی)
-xp api status              # نمایش وضعیت، آدرس شبکه و دستور تست نمونه
-sudo xp api restart        # ری‌استارت سرویس
-sudo xp api stop           # متوقف‌سازی و حذف سرویس
-xp api serve               # اجرا در پیش‌زمینه (با Ctrl-C متوقف می‌شود؛ بدون systemd)
+sudo zp api start          # نصب و اجرا به‌صورت سرویس سیستمی systemd (روش پیشنهادی)
+zp api status              # نمایش وضعیت، آدرس شبکه و دستور تست نمونه
+sudo zp api restart        # ری‌استارت سرویس
+sudo zp api stop           # متوقف‌سازی و حذف سرویس
+zp api serve               # اجرا در پیش‌زمینه (با Ctrl-C متوقف می‌شود؛ بدون systemd)
 ```
 
 <div dir="rtl">
@@ -416,7 +422,7 @@ xp api serve               # اجرا در پیش‌زمینه (با Ctrl-C مت
 </div>
 
 ```bash
-sudo xp api start --host 127.0.0.1 --port 9000
+sudo zp api start --host 127.0.0.1 --port 9000
 ```
 
 <div dir="rtl">
@@ -438,7 +444,7 @@ curl -s -H "X-Api-Token: $TOKEN"          http://127.0.0.1:8900/api/status
 
 <div dir="rtl">
 
-درخواست‌های فاقد توکن معتبر پاسخ `401 Unauthorized` دریافت می‌کنند و ارسال بیش از حد درخواست‌های ناموفق از یک آدرس منجر به دریافت خطای `429 Too Many Requests` (محدودیت نرخ ارسال) خواهد شد. با تنظیم متغیر محیطی `XPSIPHON_API_TOKEN` می‌توانید توکن ذخیره‌شده روی دیسک را بازنویسی کنید (برای چرخش توکن بدون دستکاری فایل‌ها مفید است) — مقدار متغیر محیطی همواره اولویت بالاتری دارد.
+درخواست‌های فاقد توکن معتبر پاسخ `401 Unauthorized` دریافت می‌کنند و ارسال بیش از حد درخواست‌های ناموفق از یک آدرس منجر به دریافت خطای `429 Too Many Requests` (محدودیت نرخ ارسال) خواهد شد. با تنظیم متغیر محیطی `ZPSIPHON_API_TOKEN` می‌توانید توکن ذخیره‌شده روی دیسک را بازنویسی کنید (برای چرخش توکن بدون دستکاری فایل‌ها مفید است) — مقدار متغیر محیطی همواره اولویت بالاتری دارد.
 
 ### اندپوینت‌ها
 
@@ -462,7 +468,7 @@ curl -s -H "X-Api-Token: $TOKEN"          http://127.0.0.1:8900/api/status
 
 <div dir="rtl">
 
-پارامتر `{LOC}` کد لوکیشن است (`AUTO`، `US`، `DE` و غیره). اندپوینت‌هایی که سیستم را تغییر می‌دهند (`start`، `stop`، `restart`، `autostart` و `port`) نیازمند اجرای سرویس با دسترسی root هستند و در غیر این صورت خطای `403 Forbidden` بازمی‌گردانند — وقتی سرویس را با `sudo xp api start` نصب کنید، این شرط برقرار است.
+پارامتر `{LOC}` کد لوکیشن است (`AUTO`، `US`، `DE` و غیره). اندپوینت‌هایی که سیستم را تغییر می‌دهند (`start`، `stop`، `restart`، `autostart` و `port`) نیازمند اجرای سرویس با دسترسی root هستند و در غیر این صورت خطای `403 Forbidden` بازمی‌گردانند — وقتی سرویس را با `sudo zp api start` نصب کنید، این شرط برقرار است.
 
 ### مثال‌های کاربردی
 
@@ -494,10 +500,10 @@ curl -s -H "Authorization: Bearer $TOKEN" "$BASE/api/logs/AUTO?lines=50"
 </div>
 
 ```bash
-XPSIPHON_API_HOST=127.0.0.1        # آدرس بایند
-XPSIPHON_API_PORT=8900             # شماره پورت
-XPSIPHON_API_TOKEN_FILE=/etc/psiphon/api-token
-XPSIPHON_API_TOKEN=...             # توکن دلخواه (بر فایل ارجحیت دارد)
+ZPSIPHON_API_HOST=127.0.0.1        # آدرس بایند
+ZPSIPHON_API_PORT=8900             # شماره پورت
+ZPSIPHON_API_TOKEN_FILE=/etc/psiphon/api-token
+ZPSIPHON_API_TOKEN=...             # توکن دلخواه (بر فایل ارجحیت دارد)
 ```
 
 <div dir="rtl">
@@ -509,7 +515,7 @@ XPSIPHON_API_TOKEN=...             # توکن دلخواه (بر فایل ارج
 </div>
 
 ```bash
-sudo xp update
+sudo zp update
 ```
 
 <div dir="rtl">
@@ -526,7 +532,7 @@ sudo xp update
 </div>
 
 ```bash
-sudo xp start all
+sudo zp start all
 ```
 
 <div dir="rtl">
@@ -536,36 +542,36 @@ sudo xp start all
 </div>
 
 ```bash
-sudo xp update --force-psiphon    # دانلود مجدد فایل باینری هسته
-sudo xp update --force-configs    # بازنویسی کامل کانفیگ‌ها (پورت‌های شخصی‌سازی‌شده ریست می‌شوند)
+sudo zp update --force-psiphon    # دانلود مجدد فایل باینری هسته
+sudo zp update --force-configs    # بازنویسی کامل کانفیگ‌ها (پورت‌های شخصی‌سازی‌شده ریست می‌شوند)
 ```
 
 <div dir="rtl">
 
-همچنین می‌توانید از درون پنل تعاملی (کلید `u) Update xPsiphon`) یا با اجرای مجدد اسکریپت نصب یک‌خطی، به‌روزرسانی را انجام دهید — رفتار همه آن‌ها کاملاً یکسان و ایمن است.
+همچنین می‌توانید از درون پنل تعاملی (کلید `u) Update zPsiphon`) یا با اجرای مجدد اسکریپت نصب یک‌خطی، به‌روزرسانی را انجام دهید — رفتار همه آن‌ها کاملاً یکسان و ایمن است.
 
-> 📝 دستور `xp update` فایل‌ها را از شاخه `main` گیت‌هاب دریافت می‌کند. برای اطلاع از تغییرات نسخه‌ها به [CHANGELOG](CHANGELOG.fa.md) مراجعه فرمایید.
+> 📝 دستور `zp update` فایل‌ها را از شاخه `main` گیت‌هاب دریافت می‌کند. برای اطلاع از تغییرات نسخه‌ها به [CHANGELOG](CHANGELOG.fa.md) مراجعه فرمایید.
 
 ## 🗑️ حذف نصب
 
-حذف کامل xPsiphon با یک دستور ساده:
+حذف کامل zPsiphon با یک دستور ساده:
 
 </div>
 
 ```bash
-sudo xp uninstall
+sudo zp uninstall
 ```
 
 <div dir="rtl">
 
-این دستور تمام لوکیشن‌ها را خاموش می‌کند، سرویس `xpsiphon.service` را غیرفعال و حذف می‌نماید، فایل‌های اجرایی `xpsiphon` و `xp` را پاک کرده و دایرکتوری‌های زمان اجرا (`/run/xpsiphon`، `/var/log/xpsiphon` و `/tmp/psiphon`) را حذف می‌کند. به‌صورت پیش‌فرض فایل‌های کانفیگ و باینری Psiphon در دایرکتوری `/etc/psiphon` **نگه‌داشته می‌شوند**.
+این دستور تمام لوکیشن‌ها را خاموش می‌کند، سرویس `zpsiphon.service` را غیرفعال و حذف می‌نماید، فایل‌های اجرایی `zpsiphon` و `zp` را پاک کرده و دایرکتوری‌های زمان اجرا (`/run/zpsiphon`، `/var/log/zpsiphon` و `/tmp/psiphon`) را حذف می‌کند. به‌صورت پیش‌فرض فایل‌های کانفیگ و باینری Psiphon در دایرکتوری `/etc/psiphon` **نگه‌داشته می‌شوند**.
 
 حذف **کامل همه‌چیز**، از جمله فایل‌های کانفیگ و باینری هسته:
 
 </div>
 
 ```bash
-sudo xp uninstall --purge
+sudo zp uninstall --purge
 ```
 
 <div dir="rtl">
@@ -575,23 +581,23 @@ sudo xp uninstall --purge
 </div>
 
 ```bash
-sudo xp uninstall --yes
-sudo xp uninstall --purge --yes
+sudo zp uninstall --yes
+sudo zp uninstall --purge --yes
 ```
 
 <div dir="rtl">
 
-همچنین می‌توانید از درون پنل تعاملی با کلید `x) Uninstall xPsiphon` فرآیند حذف را انجام دهید.
+همچنین می‌توانید از درون پنل تعاملی با کلید `x) Uninstall zPsiphon` فرآیند حذف را انجام دهید.
 
 <details>
-<summary>پاک‌سازی دستی (در صورتی که دستور <code>xp</code> از قبل پاک شده باشد)</summary>
+<summary>پاک‌سازی دستی (در صورتی که دستور <code>zp</code> از قبل پاک شده باشد)</summary>
 
 ```bash
-sudo systemctl disable --now xpsiphon.service 2>/dev/null || true
-sudo rm -f /etc/systemd/system/xpsiphon.service
+sudo systemctl disable --now zpsiphon.service 2>/dev/null || true
+sudo rm -f /etc/systemd/system/zpsiphon.service
 sudo systemctl daemon-reload 2>/dev/null || true
-sudo rm -f /usr/local/bin/xpsiphon /usr/local/bin/xp
-sudo rm -rf /run/xpsiphon /var/log/xpsiphon /tmp/psiphon
+sudo rm -f /usr/local/bin/zpsiphon /usr/local/bin/zp
+sudo rm -rf /run/zpsiphon /var/log/zpsiphon /tmp/psiphon
 sudo rm -rf /etc/psiphon   # تنها در صورتی که مایلید فایل‌های کانفیگ و باینری نیز پاک شوند
 ```
 
@@ -607,10 +613,10 @@ sudo rm -rf /etc/psiphon   # تنها در صورتی که مایلید فایل
 Psiphon binary: /etc/psiphon/psiphon-tunnel-core-x86_64
 Configs:        /etc/psiphon/configs
 Data roots:     /tmp/psiphon
-Logs:           /var/log/xpsiphon
-PID files:      /run/xpsiphon
-Systemd unit:   /etc/systemd/system/xpsiphon.service
-API unit:       /etc/systemd/system/xpsiphon-api.service
+Logs:           /var/log/zpsiphon
+PID files:      /run/zpsiphon
+Systemd unit:   /etc/systemd/system/zpsiphon.service
+API unit:       /etc/systemd/system/zpsiphon-api.service
 API token:      /etc/psiphon/api-token
 ```
 
@@ -621,14 +627,14 @@ API token:      /etc/psiphon/api-token
 </div>
 
 ```bash
-XPSIPHON_BIN=/path/to/psiphon-tunnel-core-x86_64
-XPSIPHON_CONF_DIR=/path/to/configs
-XPSIPHON_DATA_DIR=/path/to/data
-XPSIPHON_LOG_DIR=/path/to/logs
-XPSIPHON_RUN_DIR=/path/to/run
-XPSIPHON_SERVICE_PATH=/etc/systemd/system/xpsiphon.service
-XPSIPHON_API_SERVICE_PATH=/etc/systemd/system/xpsiphon-api.service
-XPSIPHON_API_TOKEN_FILE=/etc/psiphon/api-token
+ZPSIPHON_BIN=/path/to/psiphon-tunnel-core-x86_64
+ZPSIPHON_CONF_DIR=/path/to/configs
+ZPSIPHON_DATA_DIR=/path/to/data
+ZPSIPHON_LOG_DIR=/path/to/logs
+ZPSIPHON_RUN_DIR=/path/to/run
+ZPSIPHON_SERVICE_PATH=/etc/systemd/system/zpsiphon.service
+ZPSIPHON_API_SERVICE_PATH=/etc/systemd/system/zpsiphon-api.service
+ZPSIPHON_API_TOKEN_FILE=/etc/psiphon/api-token
 ```
 
 <div dir="rtl">
@@ -638,44 +644,44 @@ XPSIPHON_API_TOKEN_FILE=/etc/psiphon/api-token
 </div>
 
 ```bash
-XPSIPHON_GOGC=50                 # درصد هدف Garbage Collector (پیش‌فرض: مقدار استاندارد Go)
-XPSIPHON_GOMEMLIMIT=45MiB        # محدودیت نرم حافظه برای هر پروسه تونل
+ZPSIPHON_GOGC=50                 # درصد هدف Garbage Collector (پیش‌فرض: مقدار استاندارد Go)
+ZPSIPHON_GOMEMLIMIT=45MiB        # محدودیت نرم حافظه برای هر پروسه تونل
 ```
 
 <div dir="rtl">
 
-این تنظیمات عمداً به‌صورت اختیاری (Opt-in) قرار داده شده‌اند. مقادیر پیش‌فرض زبان Go یک نقطه شروع کاملاً پایدار و مطمئن هستند؛ کاهش `GOGC` یا اعمال یک `GOMEMLIMIT` فشرده، در ازای مصرف کمتر حافظه رم، **مصرف پردازنده (CPU) بیشتری** به همراه دارد که می‌تواند کارایی سرورهای کوچک یا تک‌هسته‌ای را کاهش دهد. در صورت نیاز، پیش از راه‌اندازی متغیرهای `XPSIPHON_*` را در محیط شل ست کنید یا آن‌ها را به فایل سرویس systemd اضافه نمایید و سپس دستور `sudo xp restart all` را اجرا کنید. در صورت تنظیم، این مقادیر در واحد autostart نیز اعمال می‌شوند تا پس از ریبوت نیز همان رفتار حفظ شود. مقدار صریح `XPSIPHON_*` همیشه بر مقادیر ارث‌برده‌شده `GOGC`/`GOMEMLIMIT` اولویت دارد.
+این تنظیمات عمداً به‌صورت اختیاری (Opt-in) قرار داده شده‌اند. مقادیر پیش‌فرض زبان Go یک نقطه شروع کاملاً پایدار و مطمئن هستند؛ کاهش `GOGC` یا اعمال یک `GOMEMLIMIT` فشرده، در ازای مصرف کمتر حافظه رم، **مصرف پردازنده (CPU) بیشتری** به همراه دارد که می‌تواند کارایی سرورهای کوچک یا تک‌هسته‌ای را کاهش دهد. در صورت نیاز، پیش از راه‌اندازی متغیرهای `ZPSIPHON_*` را در محیط شل ست کنید یا آن‌ها را به فایل سرویس systemd اضافه نمایید و سپس دستور `sudo zp restart all` را اجرا کنید. در صورت تنظیم، این مقادیر در واحد autostart نیز اعمال می‌شوند تا پس از ریبوت نیز همان رفتار حفظ شود. مقدار صریح `ZPSIPHON_*` همیشه بر مقادیر ارث‌برده‌شده `GOGC`/`GOMEMLIMIT` اولویت دارد.
 
 متغیرهای سفارشی‌سازی اسکریپت نصب‌کننده:
 
 </div>
 
 ```bash
-XPSIPHON_INSTALL_PATH=/usr/local/bin/xpsiphon
-XPSIPHON_SHORT_PATH=/usr/local/bin/xp
-XPSIPHON_GITHUB_REPO=IzumiRain/xPsiphon
-XPSIPHON_GITHUB_REF=main
+ZPSIPHON_INSTALL_PATH=/usr/local/bin/zpsiphon
+ZPSIPHON_SHORT_PATH=/usr/local/bin/zp
+ZPSIPHON_GITHUB_REPO=Sownix21/zPsiphon
+ZPSIPHON_GITHUB_REF=main
 ```
 
 <div dir="rtl">
 
 ## 🔐 مدل امنیتی
 
-‏xPsiphon با **دسترسی کاربر root** اجرا می‌شود (روشن و خاموش کردن تونل‌ها به این دسترسی نیاز دارد)؛ بنابراین معماری و طراحی امنیتی پروژه بر مبنای محافظت از این سطح دسترسی بنا شده است. خلاصه نکات امنیتی — با جزئیات کامل در [SECURITY.md](SECURITY.md):
+‏zPsiphon با **دسترسی کاربر root** اجرا می‌شود (روشن و خاموش کردن تونل‌ها به این دسترسی نیاز دارد)؛ بنابراین معماری و طراحی امنیتی پروژه بر مبنای محافظت از این سطح دسترسی بنا شده است. خلاصه نکات امنیتی — با جزئیات کامل در [SECURITY.md](SECURITY.md):
 
 - **تنها رابط تحت شبکه، وب‌سرویس HTTP API است** که به‌طور پیش‌فرض تنها روی آدرس محلی `127.0.0.1` شنود می‌کند. تمام درخواست‌ها ملزم به ارسال توکن هستند (تنها از طریق هدر — امکان ارسال توکن در URL به عمد حذف شد، چرا که توکن‌های موجود در URL از طریق فایل `/proc/<pid>/cmdline` برای تمام کاربران محلی سرور قابل‌خواندن بودند)؛ همچنین تلاش‌های ناموفق مکرر از یک آدرس IP با پاسخ `429` محدود (Throttle) می‌شوند.
-- **توکن API ارزشی معادل دسترسی کاربری root دارد.** این توکن با ۱۹۲ بیت آنتروپی رمزنگاری تولید شده، با مجوز دسترسی امن `0600` ذخیره می‌گردد و مقایسه آن به‌صورت زمان ثابت (Constant-time) انجام می‌شود. با آن همانند یک رمز عبور حیاتی رفتار کنید؛ جهت تغییر و چرخش توکن (Rotate) می‌توانید فایل آن را حذف کرده یا متغیر محیطی `XPSIPHON_API_TOKEN` را مقداردهی کنید.
+- **توکن API ارزشی معادل دسترسی کاربری root دارد.** این توکن با ۱۹۲ بیت آنتروپی رمزنگاری تولید شده، با مجوز دسترسی امن `0600` ذخیره می‌گردد و مقایسه آن به‌صورت زمان ثابت (Constant-time) انجام می‌شود. با آن همانند یک رمز عبور حیاتی رفتار کنید؛ جهت تغییر و چرخش توکن (Rotate) می‌توانید فایل آن را حذف کرده یا متغیر محیطی `ZPSIPHON_API_TOKEN` را مقداردهی کنید.
 - **اعمال سندباکس حفاظتی systemd** برای هر دو سرویس (`ProtectSystem=strict`، `NoNewPrivileges`، `MemoryDenyWriteExecute` و محدودسازی مسیرها با `ReadWritePaths`)، تا بروز هرگونه باگ احتمالی در اسکریپت مدیر یا پروسه تونل، منجر به دسترسی نوشتن روی کل فایل‌سیستم نشود. در عین حال، عملکرد عادی اتصال تونل‌ها تحت این سندباکس حفظ می‌شود.
 - **اعتبارسنجی دایرکتوری‌های زمان اجرا** — اسکریپت مدیر از پذیرش پوشه داده‌ای که کاربر دیگری از قبل در `/tmp` ایجاد کرده باشد خودداری می‌کند (این یک روش حمله محلی شناخته‌شده علیه سرویس‌های دارای دسترسی root است).
-- **بررسی سلامت فایل‌های دانلودی پیش از اجرا** — قبل از اینکه باینری با دسترسی root اجرا شود، اندازه فایل و هدر اجرایی ELF/x86-64 آن اعتبارسنجی می‌شود. اسکریپت نصب، کدها را از طریق ارتباط امن TLS از گیت‌هاب دریافت می‌کند؛ چنانچه زنجیره تأمین کاملاً ثابتی مد نظر شماست، می‌توانید `XPSIPHON_GITHUB_REF` را روی یک برچسب (Tag) مشخص قفل کنید.
+- **بررسی سلامت فایل‌های دانلودی پیش از اجرا** — قبل از اینکه باینری با دسترسی root اجرا شود، اندازه فایل و هدر اجرایی ELF/x86-64 آن اعتبارسنجی می‌شود. اسکریپت نصب، کدها را از طریق ارتباط امن TLS از گیت‌هاب دریافت می‌کند؛ چنانچه زنجیره تأمین کاملاً ثابتی مد نظر شماست، می‌توانید `ZPSIPHON_GITHUB_REF` را روی یک برچسب (Tag) مشخص قفل کنید.
 
 > 🔎 آیا باگ یا مشکل امنیتی پیدا کرده‌اید؟ به بخش [گزارش آسیب‌پذیری](#-گزارش-آسیب%E2%80%8Cپذیری) مراجعه کنید — لطفاً از ثبت گزارش‌های امنیتی در Issueهای عمومی خودداری فرمایید.
 
 ## 🚨 گزارش آسیب‌پذیری
 
-لطفاً مشکلات و باگ‌های امنیتی را به‌صورت **محرمانه** و از طریق بخش [گزارش محرمانه آسیب‌پذیری در گیت‌هاب](https://github.com/IzumiRain/xPsiphon/security/advisories/new) در این مخزن گزارش دهید.
+لطفاً مشکلات و باگ‌های امنیتی را به‌صورت **محرمانه** و از طریق بخش [گزارش محرمانه آسیب‌پذیری در گیت‌هاب](https://github.com/Sownix21/zPsiphon/security/advisories/new) در این مخزن گزارش دهید.
 
-لطفاً اطلاعات زیر را در گزارش خود بگنجانید: نسخه آسیب‌پذیر (`xp version`)، نام و نسخه توزیع لینوکس، عملیاتی که انجام دادید، نتیجه‌ای که انتظار داشتید و در صورت امکان یک سناریوی بازتولید حداقلی (Minimal reproduction). ظرف چند روز گزارش شما بررسی و تأیید خواهد شد و نام شما در فهرست تغییرات (Changelog) ثبت خواهد شد، مگر آنکه مایل باشید ناشناس بمانید.
+لطفاً اطلاعات زیر را در گزارش خود بگنجانید: نسخه آسیب‌پذیر (`zp version`)، نام و نسخه توزیع لینوکس، عملیاتی که انجام دادید، نتیجه‌ای که انتظار داشتید و در صورت امکان یک سناریوی بازتولید حداقلی (Minimal reproduction). ظرف چند روز گزارش شما بررسی و تأیید خواهد شد و نام شما در فهرست تغییرات (Changelog) ثبت خواهد شد، مگر آنکه مایل باشید ناشناس بمانید.
 
 لطفاً برای مواردی که فکر می‌کنید قابل سوءاستفاده هستند **به هیچ وجه** Issue عمومی باز نکنید و روی سرورهایی که مالک آن‌ها نیستید هیچ تستی انجام ندهید.
 
@@ -687,7 +693,7 @@ XPSIPHON_GITHUB_REF=main
 نصب‌کننده را مجدداً اجرا کنید:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/IzumiRain/xPsiphon/main/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/Sownix21/zPsiphon/main/install.sh)
 ```
 
 </details>
@@ -698,8 +704,8 @@ bash <(curl -fsSL https://raw.githubusercontent.com/IzumiRain/xPsiphon/main/inst
 ابتدا لوکیشن مورد نظر را روشن کنید، سپس تست بگیرید:
 
 ```bash
-sudo xp start AUTO
-xp test AUTO
+sudo zp start AUTO
+zp test AUTO
 ```
 
 </details>
@@ -710,8 +716,8 @@ xp test AUTO
 دستورات مربوط به Start، Stop، Restart و autostart نیاز به دسترسی root دارند:
 
 ```bash
-sudo xp start AUTO
-sudo xp stop all
+sudo zp start AUTO
+sudo zp stop all
 ```
 
 </details>
@@ -720,9 +726,9 @@ sudo xp stop all
 <summary>بررسی سلامت و وضعیت کلی سیستم</summary>
 
 ```bash
-xp doctor
-xp status
-xp locations
+zp doctor
+zp status
+zp locations
 ```
 
 </details>
@@ -730,12 +736,12 @@ xp locations
 <details>
 <summary>پاسخ خطای <code>401</code> یا <code>403</code> در API</summary>
 
-خطای `401` نشان‌دهنده ارسال نشدن یا نادرست بودن توکن احراز هویت است — توکن را مطابق بخش [HTTP API](#-http-api) ارسال کنید. خطای `403` یعنی اندپوینت مربوطه نیاز به دسترسی root دارد: سرویس API را با دستور `sudo xp api start` نصب کنید، یا با دستور `sudo xp api serve` اجرا نمایید.
+خطای `401` نشان‌دهنده ارسال نشدن یا نادرست بودن توکن احراز هویت است — توکن را مطابق بخش [HTTP API](#-http-api) ارسال کنید. خطای `403` یعنی اندپوینت مربوطه نیاز به دسترسی root دارد: سرویس API را با دستور `sudo zp api start` نصب کنید، یا با دستور `sudo zp api serve` اجرا نمایید.
 
 جهت اطمینان از فعال بودن سرویس و مشاهده توکن:
 
 ```bash
-xp api status
+zp api status
 sudo cat /etc/psiphon/api-token
 ```
 
@@ -746,9 +752,9 @@ sudo cat /etc/psiphon/api-token
 - نصب آسان با یک دستور روی سرور خام اوبونتو
 - پشتیبانی نصب‌کننده از چندین توزیع مختلف لینوکس (apt، dnf، yum، zypper، pacman، apk)
 - پنل ترمینالی تعاملی و کاربرپسند
-- میانبر کوتاه خط فرمان: `xp`
+- میانبر کوتاه خط فرمان: `zp`
 - لوکیشن خودکار `AUTO` روی پورت‌های SOCKS `1080` و HTTP `8080`
-- **۲۸** لوکیشن کشوری روی پورت‌های یکتا و مجزا (راستی‌آزمایی‌شده با کلاینت زنده سایفون)
+- ۲۹ کانفیگ کشوری روی پورت‌های مجزا، همراه با وضعیت کشورها بر اساس گزارش محلی سایفون
 - امکان شخصی‌سازی پورت‌های SOCKS و HTTP برای هر لوکیشن (از طریق CLI یا پنل)
 - قابلیت روشن (Start)، خاموش (Stop) و راه‌اندازی مجدد (Restart) یک لوکیشن یا تمامی آن‌ها
 - نمایش وضعیت جامع سرور شامل مصرف کلی و مصرف CPU/RAM به ازای هر پروسه Psiphon
@@ -763,13 +769,14 @@ sudo cat /etc/psiphon/api-token
 
 ## 🙌 اعتبارها
 
-- پنل مدیریت xPsiphon — [IzumiRain](https://github.com/IzumiRain)
+- فورک zPsiphon — [Sownix21](https://github.com/Sownix21/zPsiphon)
+- پنل مدیریت اولیه — [IzumiRain](https://github.com/IzumiRain)
 - باینری هسته Psiphon tunnel core — [Psiphon-Labs](https://github.com/Psiphon-Labs)
 - پروژه مرجع Psiphon Linux — [SpherionOS/PsiphonLinux](https://github.com/SpherionOS/PsiphonLinux)
 
 ## 💖 حمایت مالی
 
-اگر xPsiphon برای شما کاربردی و مفید بوده است، حمایت مالی شما مایه دلگرمی ماست 🙏
+اگر zPsiphon برای شما کاربردی و مفید بوده است، حمایت مالی شما مایه دلگرمی ماست 🙏
 
 </div>
 

@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌧️ xPsiphon
+# 🌧️ zPsiphon
 
 ### A simple terminal panel for running multiple Psiphon locations on one Linux server
 
@@ -8,22 +8,22 @@
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-2.1.0-2ea043?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.2.0-2ea043?style=flat-square)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Ubuntu%20%2F%20Linux-e95420?style=flat-square)](#-step-1--get-a-server)
 [![Dependencies](https://img.shields.io/badge/python-3.8%2B%20(no%20pip%20deps)-ffd343?style=flat-square)](#)
-[![Locations](https://img.shields.io/badge/locations-AUTO%20%2B%2028%20countries-8957e5?style=flat-square)](#-locations--ports)
+[![Locations](https://img.shields.io/badge/locations-AUTO%20%2B%2029%20countries-8957e5?style=flat-square)](#-locations--ports)
 
 </div>
 
 ---
 
-## 💡 What is xPsiphon?
+## 💡 What is zPsiphon?
 
-**xPsiphon turns one Linux server into a set of Psiphon proxies you can control from a single, simple menu.**
+**zPsiphon turns one Linux server into a set of Psiphon proxies you can control from a single, simple menu.**
 
 Psiphon is a free tool that tunnels your traffic out through servers around the
-world. xPsiphon runs **one Psiphon tunnel per country** on your own server — all
+world. zPsiphon runs **one Psiphon tunnel per country** on your own server — all
 at the same time, each on its own port — and gives you a simple panel to start,
 stop, watch, and test them.
 
@@ -34,7 +34,7 @@ can install it. Every step below is written for a first-timer.
 
 **Start here (step by step)**
 - [Step 1 — Get a server](#%EF%B8%8F-step-1--get-a-server)
-- [Step 2 — Install xPsiphon](#-step-2--install-xpsiphon)
+- [Step 2 — Install zPsiphon](#-step-2--install-zpsiphon)
 - [Step 3 — Start a location](#%EF%B8%8F-step-3--start-a-location)
 
 **Everyday use**
@@ -98,53 +98,53 @@ ssh root@YOUR_SERVER_IP
 
 Once you see the server's command prompt, continue to Step 2.
 
-## 📥 Step 2 — Install xPsiphon
+## 📥 Step 2 — Install zPsiphon
 
 Copy this line, paste it into your server, and press Enter:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/IzumiRain/xPsiphon/main/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/Sownix21/zPsiphon/main/install.sh)
 ```
 
 That's it. The installer does everything for you:
 
 - ✅ installs `curl`, `ca-certificates`, and `python3` if they are missing
 - ✅ downloads the Psiphon core engine
-- ✅ installs the `xpsiphon` command **and** the short `xp` alias
-- ✅ creates all the location configs (`AUTO` + 28 countries)
+- ✅ installs the `zpsiphon` command **and** the short `zp` alias
+- ✅ creates all the location configs (`AUTO` + 29 countries)
 - ✅ sets up the log, data, and run folders
 
 When it finishes, check that it worked:
 
 ```bash
-xp version      # should print: xPsiphon 2.0.0
-xp doctor       # should show green OK lines
+zp version      # should print: zPsiphon 2.2.0
+zp doctor       # should show green OK lines
 ```
 
 > 💡 **Want it to auto-start on every reboot?** Add `--enable-autostart` to the
-> install command, or set it up later with `sudo xp autostart on`.
+> install command, or set it up later with `sudo zp autostart on`.
 
 ## ▶️ Step 3 — Start a location
 
 The easiest choice is `AUTO`, which lets Psiphon pick the best server for you:
 
 ```bash
-sudo xp start AUTO
+sudo zp start AUTO
 ```
 
 Check that it is running:
 
 ```bash
-xp status
+zp status
 ```
 
 Want a specific country instead? Use its two-letter code (see the
 [full list](#-locations--ports)):
 
 ```bash
-sudo xp start US      # United States
-sudo xp start DE      # Germany
-sudo xp start all     # start every location at once
+sudo zp start US      # United States
+sudo zp start DE      # Germany
+sudo zp start all     # start every location at once
 ```
 
 Each location listens on its **own local ports**. For example:
@@ -159,7 +159,7 @@ US    →  SOCKS 127.0.0.1:1101   |  HTTP 127.0.0.1:8101
 Prefer a menu over typing commands? Just run:
 
 ```bash
-xp
+zp
 ```
 
 You'll get a panel where you can, with a single keypress:
@@ -174,43 +174,43 @@ You'll get a panel where you can, with a single keypress:
 - 🧱 run the firewall / open-port check
 - 📶 run ping / speed tests
 - 🩺 run doctor checks
-- ⬆️ update xPsiphon
-- 🗑️ uninstall xPsiphon
+- ⬆️ update zPsiphon
+- 🗑️ uninstall zPsiphon
 
-`xpsiphon` and `xp` are the same command — use whichever you like.
+`zpsiphon` and `zp` are the same command — use whichever you like.
 
 ## ⌨️ Command cheat-sheet
 
 | Command | What it does |
 | --- | --- |
-| `xp` | Open the interactive menu |
-| `xp status` | Show server status and every Psiphon instance |
-| `xp locations` | List locations, ports, and config paths |
-| `sudo xp start AUTO` | Start the automatic location |
-| `sudo xp start US` | Start one country |
-| `sudo xp start all` | Start every location |
-| `sudo xp stop US` | Stop one location |
-| `sudo xp stop all` | Stop every location |
-| `sudo xp restart US` | Restart one location |
-| `xp logs US` | Show the latest log lines for a location |
-| `xp logs US -f` | Follow a location's log live |
-| `sudo xp port US --socks 1201 --http 8201` | Change a location's ports |
-| `xp firewall` | Check local ports + UFW/firewalld |
-| `xp ports` | Alias for `xp firewall` |
-| `xp test` | Test all running locations |
-| `xp test AUTO` | Test one location |
-| `xp speed US` | Alias for `xp test US` |
-| `xp doctor` | Check prerequisites and install health |
-| `sudo xp autostart on` / `off` | Enable / disable start-on-boot |
-| `xp autostart status` | Show autostart status |
-| `sudo xp api start` | Install and start the HTTP API service |
-| `xp api status` | Show API state, URL, and a test command |
-| `xp api serve` | Run the API in the foreground (no systemd) |
-| `sudo xp api stop` | Stop and remove the API service |
-| `sudo xp update` | Update in place (keeps configs & running tunnels) |
-| `sudo xp uninstall` | Remove xPsiphon (keeps configs & binary) |
-| `sudo xp uninstall --purge` | Remove **everything** |
-| `xp version` | Show the installed version |
+| `zp` | Open the interactive menu |
+| `zp status` | Show server status and every Psiphon instance |
+| `zp locations` | List locations, ports, and config paths |
+| `sudo zp start AUTO` | Start the automatic location |
+| `sudo zp start US` | Start one country |
+| `sudo zp start all` | Start every location |
+| `sudo zp stop US` | Stop one location |
+| `sudo zp stop all` | Stop every location |
+| `sudo zp restart US` | Restart one location |
+| `zp logs US` | Show the latest log lines for a location |
+| `zp logs US -f` | Follow a location's log live |
+| `sudo zp port US --socks 1201 --http 8201` | Change a location's ports |
+| `zp firewall` | Check local ports + UFW/firewalld |
+| `zp ports` | Alias for `zp firewall` |
+| `zp test` | Test all running locations |
+| `zp test AUTO` | Test one location |
+| `zp speed US` | Alias for `zp test US` |
+| `zp doctor` | Check prerequisites and install health |
+| `sudo zp autostart on` / `off` | Enable / disable start-on-boot |
+| `zp autostart status` | Show autostart status |
+| `sudo zp api start` | Install and start the HTTP API service |
+| `zp api status` | Show API state, URL, and a test command |
+| `zp api serve` | Run the API in the foreground (no systemd) |
+| `sudo zp api stop` | Stop and remove the API service |
+| `sudo zp update` | Update in place (keeps configs & running tunnels) |
+| `sudo zp uninstall` | Remove zPsiphon (keeps configs & binary) |
+| `sudo zp uninstall --purge` | Remove **everything** |
+| `zp version` | Show the installed version |
 
 > 🔐 Actions that start/stop things or change the system need `sudo`. Read-only
 > actions (`status`, `locations`, `logs`, `test`, `doctor`) do not.
@@ -241,17 +241,18 @@ FR SOCKS 1091 / HTTP 8091     IE SOCKS 1105 / HTTP 8105
 GB SOCKS 1092 / HTTP 8092     LT SOCKS 1106 / HTTP 8106
 IN SOCKS 1093 / HTTP 8093     RS SOCKS 1107 / HTTP 8107
 IT SOCKS 1094 / HTTP 8094     SG SOCKS 1108 / HTTP 8108
+BR SOCKS 1109 / HTTP 8109
 ```
 
-The country list (**28 egress regions**) was verified against the **live Psiphon
-client** — the `AvailableEgressRegions` set reported by `psiphon-tunnel-core` on
-the same propagation channel these configs use.
+Run `zp locations` for the latest dated `AvailableEgressRegions` report in
+your VPS's recent tunnel logs. **Listed** means the core saw a candidate in
+that country. To verify traffic through a running tunnel, use
+`zp test BR --no-speed`. If no report is available, start `AUTO` and check again.
 
-> 🧩 **Legacy regions:** `BG` (Bulgaria) and `EE` (Estonia) are kept for backward
-> compatibility but were **not** in the current live region set. They're harmless
-> if unused — a fixed region with no available server just won't connect. To
-> remove them, delete `/etc/psiphon/configs/psiphon.BG.config` and
-> `/etc/psiphon/configs/psiphon.EE.config`.
+Estonia (`EE`) and Bulgaria (`BG`) have legacy configs. Both were absent
+from the November 26, 2026 bootstrap list. If your VPS reports **Unlisted**,
+choose a listed country or `AUTO`. A fixed country keeps its own egress
+setting even while Psiphon has no server there.
 
 > 🔒 **Ports are stable across updates.** New locations always take the next free
 > port instead of renumbering existing ones, so your firewall rules keep working.
@@ -262,16 +263,16 @@ Each location's ports live in its own config file. If a default port is already
 taken on your server (say something else uses `1092`), reassign it:
 
 ```bash
-sudo xp port GB --socks 1201 --http 8201
-sudo xp port GB --socks 1201          # change SOCKS only, keep HTTP
+sudo zp port GB --socks 1201 --http 8201
+sudo zp port GB --socks 1201          # change SOCKS only, keep HTTP
 ```
 
-You can also do this from the panel with `p) Change location port`. xPsiphon
+You can also do this from the panel with `p) Change location port`. zPsiphon
 rejects ports that clash with another location or fall out of range. If the
 location is running, restart it to apply the change:
 
 ```bash
-sudo xp restart GB
+sudo zp restart GB
 ```
 
 ## 📜 Logs
@@ -279,15 +280,15 @@ sudo xp restart GB
 Every location writes its own log file:
 
 ```text
-/var/log/xpsiphon/psiphon.AUTO.log
-/var/log/xpsiphon/psiphon.US.log
+/var/log/zpsiphon/psiphon.AUTO.log
+/var/log/zpsiphon/psiphon.US.log
 ```
 
 View them:
 
 ```bash
-xp logs AUTO       # last lines
-xp logs US -f      # follow live (Ctrl-C to stop)
+zp logs AUTO       # last lines
+zp logs US -f      # follow live (Ctrl-C to stop)
 ```
 
 ## 🧱 Firewall & open ports
@@ -295,7 +296,7 @@ xp logs US -f      # follow live (Ctrl-C to stop)
 Check which ports are listening and what your firewall allows:
 
 ```bash
-xp firewall
+zp firewall
 ```
 
 It reports:
@@ -309,9 +310,9 @@ It reports:
 Test running locations through their SOCKS proxy:
 
 ```bash
-xp test           # test all running locations
-xp test AUTO      # test one
-xp speed US       # alias for: xp test US
+zp test           # test all running locations
+zp test AUTO      # test one
+zp speed US       # alias for: zp test US
 ```
 
 Only **running** locations can be tested. A stopped one shows `not listening`.
@@ -319,10 +320,10 @@ Only **running** locations can be tested. A stopped one shows `not listening`.
 Options:
 
 ```bash
-xp test AUTO --no-speed
-xp test US --timeout 30
-xp test AUTO --url https://www.gstatic.com/generate_204
-xp test AUTO --speed-url https://speed.cloudflare.com/__down?bytes=1048576
+zp test AUTO --no-speed
+zp test US --timeout 30
+zp test AUTO --url https://www.gstatic.com/generate_204
+zp test AUTO --speed-url https://speed.cloudflare.com/__down?bytes=1048576
 ```
 
 > ℹ️ The "ping" value is HTTPS request latency **through the proxy**, not ICMP
@@ -330,36 +331,53 @@ xp test AUTO --speed-url https://speed.cloudflare.com/__down?bytes=1048576
 
 ## 🔁 Start on boot (autostart)
 
-xPsiphon starts every configured location automatically when the server reboots:
+Start the locations you want, then enable autostart. On each boot, systemd
+restores that selection. Later starts, restarts and stops from the panel,
+CLI or API update it. An empty selection starts zero tunnels.
 
 ```bash
-sudo xp autostart on       # enable
-sudo xp autostart off      # disable
-xp autostart status        # check
-systemctl status xpsiphon.service
+sudo zp start DE
+sudo zp start US
+sudo zp autostart on
+zp autostart status        # selected locations: DE, US
+sudo zp stop US            # next boot starts DE
+zp autostart status
+systemctl status zpsiphon.service
 ```
+
+`sudo zp autostart off` disables boot restoration and keeps your saved selection.
+The list lives in `/etc/psiphon/configs/zpsiphon-enabled.json` by default.
+
+**Upgrading from xPsiphon:** Run this fork's installer on the VPS. It picks
+up the running locations on the first selection change or autostart setup.
+The old manager never saved manual choices, so check `zp autostart status`
+and use `zp start CODE` or `zp stop CODE` to correct the initial list.
+The installer hands over the old enabled boot unit and the standard API
+service. The API can briefly reconnect during migration. Existing configs,
+custom ports and the API token stay in place. Use the new commands after
+upgrading. Reapply custom path overrides under their `ZPSIPHON_` names.
 
 ## 🔌 HTTP API
 
 Everything the panel does is also available over a small JSON HTTP API, so you
-can drive xPsiphon from a script, a dashboard, or another app. It uses only the
+can drive zPsiphon from a script, a dashboard, or another app. It uses only the
 Python standard library — no extra dependencies.
 
 ### Start it
 
 ```bash
-sudo xp api start          # install + start as a systemd service (recommended)
-xp api status              # show state, URL, and the test command
-sudo xp api restart        # restart the service
-sudo xp api stop           # stop and remove the service
-xp api serve               # run in the foreground (Ctrl-C to stop, no systemd)
+sudo zp api start          # install + start as a systemd service (recommended)
+zp api status              # show state, URL, and the test command
+sudo zp api restart        # restart the service
+sudo zp api stop           # stop and remove the service
+zp api serve               # run in the foreground (Ctrl-C to stop, no systemd)
 ```
 
 By default the API listens on **`127.0.0.1:8900`** — loopback only, so it is not
 reachable from the internet. Change that with `--host` / `--port`:
 
 ```bash
-sudo xp api start --host 127.0.0.1 --port 9000
+sudo zp api start --host 127.0.0.1 --port 9000
 ```
 
 > ⚠️ Binding to a public address (`--host 0.0.0.0`) exposes the API to the
@@ -381,7 +399,7 @@ curl -s -H "X-Api-Token: $TOKEN"          http://127.0.0.1:8900/api/status
 ```
 
 Requests without a valid token get `401`, and repeated failures from the same
-address are throttled with `429`. Set `XPSIPHON_API_TOKEN` in the
+address are throttled with `429`. Set `ZPSIPHON_API_TOKEN` in the
 environment to override the token file (useful for rotation without touching
 disk) — the environment value always wins.
 
@@ -405,7 +423,7 @@ disk) — the environment value always wins.
 
 `{LOC}` is a location code (`AUTO`, `US`, `DE`, …). Endpoints that change the
 system (`start`, `stop`, `restart`, `autostart`, `port`) need the service to run
-as root and return `403` otherwise — when you install it with `sudo xp api
+as root and return `403` otherwise — when you install it with `sudo zp api
 start` that is already the case.
 
 ### Example
@@ -432,10 +450,10 @@ curl -s -H "Authorization: Bearer $TOKEN" "$BASE/api/logs/AUTO?lines=50"
 Useful environment overrides for the API:
 
 ```bash
-XPSIPHON_API_HOST=127.0.0.1        # bind address
-XPSIPHON_API_PORT=8900             # port
-XPSIPHON_API_TOKEN_FILE=/etc/psiphon/api-token
-XPSIPHON_API_TOKEN=...             # token override (wins over the file)
+ZPSIPHON_API_HOST=127.0.0.1        # bind address
+ZPSIPHON_API_PORT=8900             # port
+ZPSIPHON_API_TOKEN_FILE=/etc/psiphon/api-token
+ZPSIPHON_API_TOKEN=...             # token override (wins over the file)
 ```
 
 ## ⬆️ Update
@@ -443,7 +461,7 @@ XPSIPHON_API_TOKEN=...             # token override (wins over the file)
 Update an existing install to the latest version:
 
 ```bash
-sudo xp update
+sudo zp update
 ```
 
 **Updates are non-disruptive by design** — a running server keeps working:
@@ -456,59 +474,59 @@ sudo xp update
 New locations are added but not started automatically. Start them when ready:
 
 ```bash
-sudo xp start all
+sudo zp start all
 ```
 
 Optional, opt-in refreshes (these *can* be disruptive):
 
 ```bash
-sudo xp update --force-psiphon    # also re-download the core binary
-sudo xp update --force-configs    # overwrite configs (RESETS custom ports)
+sudo zp update --force-psiphon    # also re-download the core binary
+sudo zp update --force-configs    # overwrite configs (RESETS custom ports)
 ```
 
-You can also update from the panel (`u) Update xPsiphon`) or by re-running the
+You can also update from the panel (`u) Update zPsiphon`) or by re-running the
 one-line installer — it behaves the same safe way.
 
-> 📝 `xp update` pulls from GitHub `main`. See the
+> 📝 `zp update` pulls from GitHub `main`. See the
 > [CHANGELOG](CHANGELOG.md) for what changed between versions.
 
 ## 🗑️ Uninstall
 
-Remove xPsiphon with one command:
+Remove zPsiphon with one command:
 
 ```bash
-sudo xp uninstall
+sudo zp uninstall
 ```
 
-This stops all locations, disables and removes the `xpsiphon.service`, removes
-the `xpsiphon` and `xp` commands, and removes the runtime directories
-(`/run/xpsiphon`, `/var/log/xpsiphon`, `/tmp/psiphon`). Your configs and the
+This stops all locations, disables and removes the `zpsiphon.service`, removes
+the `zpsiphon` and `zp` commands, and removes the runtime directories
+(`/run/zpsiphon`, `/var/log/zpsiphon`, `/tmp/psiphon`). Your configs and the
 Psiphon binary in `/etc/psiphon` are **kept** by default.
 
 Remove **everything**, including configs and the binary:
 
 ```bash
-sudo xp uninstall --purge
+sudo zp uninstall --purge
 ```
 
 Skip the confirmation prompt (for scripts):
 
 ```bash
-sudo xp uninstall --yes
-sudo xp uninstall --purge --yes
+sudo zp uninstall --yes
+sudo zp uninstall --purge --yes
 ```
 
-You can also uninstall from the panel (`x) Uninstall xPsiphon`).
+You can also uninstall from the panel (`x) Uninstall zPsiphon`).
 
 <details>
-<summary>Manual cleanup (if the <code>xp</code> command is already gone)</summary>
+<summary>Manual cleanup (if the <code>zp</code> command is already gone)</summary>
 
 ```bash
-sudo systemctl disable --now xpsiphon.service 2>/dev/null || true
-sudo rm -f /etc/systemd/system/xpsiphon.service
+sudo systemctl disable --now zpsiphon.service 2>/dev/null || true
+sudo rm -f /etc/systemd/system/zpsiphon.service
 sudo systemctl daemon-reload 2>/dev/null || true
-sudo rm -f /usr/local/bin/xpsiphon /usr/local/bin/xp
-sudo rm -rf /run/xpsiphon /var/log/xpsiphon /tmp/psiphon
+sudo rm -f /usr/local/bin/zpsiphon /usr/local/bin/zp
+sudo rm -rf /run/zpsiphon /var/log/zpsiphon /tmp/psiphon
 sudo rm -rf /etc/psiphon   # only if you also want to delete configs and the binary
 ```
 
@@ -522,53 +540,53 @@ Default paths:
 Psiphon binary: /etc/psiphon/psiphon-tunnel-core-x86_64
 Configs:        /etc/psiphon/configs
 Data roots:     /tmp/psiphon
-Logs:           /var/log/xpsiphon
-PID files:      /run/xpsiphon
-Systemd unit:   /etc/systemd/system/xpsiphon.service
-API unit:       /etc/systemd/system/xpsiphon-api.service
+Logs:           /var/log/zpsiphon
+PID files:      /run/zpsiphon
+Systemd unit:   /etc/systemd/system/zpsiphon.service
+API unit:       /etc/systemd/system/zpsiphon-api.service
 API token:      /etc/psiphon/api-token
 ```
 
 Runtime overrides (environment variables):
 
 ```bash
-XPSIPHON_BIN=/path/to/psiphon-tunnel-core-x86_64
-XPSIPHON_CONF_DIR=/path/to/configs
-XPSIPHON_DATA_DIR=/path/to/data
-XPSIPHON_LOG_DIR=/path/to/logs
-XPSIPHON_RUN_DIR=/path/to/run
-XPSIPHON_SERVICE_PATH=/etc/systemd/system/xpsiphon.service
-XPSIPHON_API_SERVICE_PATH=/etc/systemd/system/xpsiphon-api.service
-XPSIPHON_API_TOKEN_FILE=/etc/psiphon/api-token
+ZPSIPHON_BIN=/path/to/psiphon-tunnel-core-x86_64
+ZPSIPHON_CONF_DIR=/path/to/configs
+ZPSIPHON_DATA_DIR=/path/to/data
+ZPSIPHON_LOG_DIR=/path/to/logs
+ZPSIPHON_RUN_DIR=/path/to/run
+ZPSIPHON_SERVICE_PATH=/etc/systemd/system/zpsiphon.service
+ZPSIPHON_API_SERVICE_PATH=/etc/systemd/system/zpsiphon-api.service
+ZPSIPHON_API_TOKEN_FILE=/etc/psiphon/api-token
 ```
 
 Optional Go runtime tuning for the tunnel processes (**off by default**):
 
 ```bash
-XPSIPHON_GOGC=50                 # GC target percentage (default: Go's own value)
-XPSIPHON_GOMEMLIMIT=45MiB        # soft memory limit per tunnel process
+ZPSIPHON_GOGC=50                 # GC target percentage (default: Go's own value)
+ZPSIPHON_GOMEMLIMIT=45MiB        # soft memory limit per tunnel process
 ```
 
 These are opt-in on purpose. The Go runtime defaults are a safe baseline;
 lowering `GOGC` or setting a tight `GOMEMLIMIT` trades **more CPU** for a smaller
-resident set, which can hurt a small or single-core server. Set `XPSIPHON_*` in
+resident set, which can hurt a small or single-core server. Set `ZPSIPHON_*` in
 the environment before starting, or add them to the systemd unit, then
-`sudo xp restart all`. If set, they are also written into the autostart unit so
-reboots behave the same as manual starts. An explicit `XPSIPHON_*` value always
+`sudo zp restart all`. If set, they are also written into the autostart unit so
+reboots behave the same as manual starts. An explicit `ZPSIPHON_*` value always
 wins over an inherited `GOGC`/`GOMEMLIMIT`.
 
 Installer overrides:
 
 ```bash
-XPSIPHON_INSTALL_PATH=/usr/local/bin/xpsiphon
-XPSIPHON_SHORT_PATH=/usr/local/bin/xp
-XPSIPHON_GITHUB_REPO=IzumiRain/xPsiphon
-XPSIPHON_GITHUB_REF=main
+ZPSIPHON_INSTALL_PATH=/usr/local/bin/zpsiphon
+ZPSIPHON_SHORT_PATH=/usr/local/bin/zp
+ZPSIPHON_GITHUB_REPO=Sownix21/zPsiphon
+ZPSIPHON_GITHUB_REF=main
 ```
 
 ## 🔐 Security model
 
-xPsiphon runs **as root** (starting and stopping tunnels requires it), so the
+zPsiphon runs **as root** (starting and stopping tunnels requires it), so the
 security design is built around protecting that surface. The short version —
 full details in [SECURITY.md](SECURITY.md):
 
@@ -580,7 +598,7 @@ full details in [SECURITY.md](SECURITY.md):
 - **The API token is a root-equivalent secret.** It is generated with 192 bits
   of entropy, stored `0600`, and comparing it is constant-time. Treat it like
   a password; rotate it by deleting the token file or setting
-  `XPSIPHON_API_TOKEN`.
+  `ZPSIPHON_API_TOKEN`.
 - **systemd sandboxing** is applied to both units (`ProtectSystem=strict`,
   `NoNewPrivileges`, `MemoryDenyWriteExecute`, bounded `ReadWritePaths`), so a
   bug in the manager or the tunnel does not automatically mean the whole
@@ -590,7 +608,7 @@ full details in [SECURITY.md](SECURITY.md):
   pattern against root services).
 - **Downloads are sanity-checked** before being executed as root (size +
   ELF/x86-64 header). The bootstrap still fetches code over TLS from GitHub;
-  pin `XPSIPHON_GITHUB_REF` to a tag if you want a frozen supply chain.
+  pin `ZPSIPHON_GITHUB_REF` to a tag if you want a frozen supply chain.
 
 > 🔎 Found a security bug? See [Reporting a vulnerability](#-reporting-a-vulnerability)
 > — please do not open a public issue.
@@ -598,10 +616,10 @@ full details in [SECURITY.md](SECURITY.md):
 ## 🚨 Reporting a vulnerability
 
 Please report security issues **privately**, via GitHub's
-[private vulnerability reporting](https://github.com/IzumiRain/xPsiphon/security/advisories/new)
+[private vulnerability reporting](https://github.com/Sownix21/zPsiphon/security/advisories/new)
 on this repository.
 
-Please include: the affected version (`xp version`), the distribution, what
+Please include: the affected version (`zp version`), the distribution, what
 you did, what you expected, and — if possible — a minimal reproduction. You
 will get an acknowledgement within a few days, and credit in the changelog
 unless you prefer to stay anonymous.
@@ -617,7 +635,7 @@ exploitable, and do not test against servers you do not own.
 Run the bootstrap installer again:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/IzumiRain/xPsiphon/main/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/Sownix21/zPsiphon/main/install.sh)
 ```
 
 </details>
@@ -628,8 +646,8 @@ bash <(curl -fsSL https://raw.githubusercontent.com/IzumiRain/xPsiphon/main/inst
 Start the location first, then test it:
 
 ```bash
-sudo xp start AUTO
-xp test AUTO
+sudo zp start AUTO
+zp test AUTO
 ```
 
 </details>
@@ -640,8 +658,8 @@ xp test AUTO
 Starting, stopping, restarting, and autostart need root:
 
 ```bash
-sudo xp start AUTO
-sudo xp stop all
+sudo zp start AUTO
+sudo zp stop all
 ```
 
 </details>
@@ -650,9 +668,9 @@ sudo xp stop all
 <summary>Check overall health</summary>
 
 ```bash
-xp doctor
-xp status
-  xp locations
+zp doctor
+zp status
+  zp locations
   ```
 
 </details>
@@ -662,12 +680,12 @@ xp status
 
 `401` means the token is missing or wrong — send it as shown in
 [HTTP API](#-http-api). `403` means the endpoint needs root: install the API as
-a service with `sudo xp api start`, or run `sudo xp api serve`.
+a service with `sudo zp api start`, or run `sudo zp api serve`.
 
 To check it is up, and to read the token:
 
 ```bash
-xp api status
+zp api status
 sudo cat /etc/psiphon/api-token
 ```
 
@@ -679,9 +697,9 @@ sudo cat /etc/psiphon/api-token
 - One-line install on a fresh Ubuntu server
 - Multi-distribution installer (apt, dnf, yum, zypper, pacman, apk)
 - Interactive terminal panel
-- Short command alias: `xp`
+- Short command alias: `zp`
 - `AUTO` location on SOCKS `1080` / HTTP `8080`
-- **28** country locations on unique ports (verified against the live client)
+- 29 fixed country configs on unique ports, with availability from local Psiphon reports
 - Customizable per-location SOCKS/HTTP ports (CLI or panel)
 - Start / stop / restart one location or all locations
 - Full status view with server usage and per-process Psiphon CPU/RAM
@@ -696,13 +714,14 @@ sudo cat /etc/psiphon/api-token
 
 ## 🙌 Credits
 
-- xPsiphon management panel — [IzumiRain](https://github.com/IzumiRain)
+- zPsiphon fork — [Sownix21](https://github.com/Sownix21/zPsiphon)
+- Original management panel — [IzumiRain](https://github.com/IzumiRain)
 - Psiphon tunnel core binary — [Psiphon-Labs](https://github.com/Psiphon-Labs)
 - Psiphon Linux reference project — [SpherionOS/PsiphonLinux](https://github.com/SpherionOS/PsiphonLinux)
 
 ## 💖 Donate
 
-If xPsiphon is useful to you, donations are appreciated 🙏
+If zPsiphon is useful to you, donations are appreciated 🙏
 
 | Network | Address |
 | --- | --- |

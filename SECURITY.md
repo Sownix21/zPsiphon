@@ -6,20 +6,20 @@ Only the latest release receives security fixes.
 
 | Version | Supported |
 | --- | --- |
-| 2.1.0 | ✅ |
-| < 2.1.0 | ❌ |
+| 2.2.0 | ✅ |
+| < 2.2.0 | ❌ |
 
 ## Reporting a vulnerability
 
 **Please do not open a public issue for a security problem.**
 
 Report privately through GitHub's
-[private vulnerability reporting](https://github.com/IzumiRain/xPsiphon/security/advisories/new)
+[private vulnerability reporting](https://github.com/Sownix21/zPsiphon/security/advisories/new)
 on this repository.
 
 Include:
 
-- the affected version (`xp version`) and distribution (`cat /etc/os-release`);
+- the affected version (`zp version`) and distribution (`cat /etc/os-release`);
 - what you did and what happened;
 - a minimal reproduction, if you have one;
 - your assessment of impact, if you have one (we will verify independently).
@@ -35,10 +35,10 @@ permission to test.
 
 ### In scope
 
-- `xpsiphon` — the manager, CLI, interactive panel and HTTP API (the only
+- `zpsiphon` — the manager, CLI, interactive panel and HTTP API (the only
   network-facing surface).
 - `install.sh` — the bootstrap installer and the update path it drives.
-- The generated `systemd` units (`xpsiphon.service`, `xpsiphon-api.service`).
+- The generated `systemd` units (`zpsiphon.service`, `zpsiphon-api.service`).
 
 ### Out of scope
 
@@ -70,11 +70,11 @@ real vulnerability:
    (created with the mode from the start, not chmod'ed after). Anyone with the
    token can start/stop tunnels and change ports as root.
 4. **The update path is a supply-chain trust decision.** The bootstrap
-   installer and `xp update` fetch code and the Psiphon core binary over TLS
+   installer and `zp update` fetch code and the Psiphon core binary over TLS
    from GitHub, and execute them as root. Downloads are sanity-checked (size +
    ELF/x86-64 header) but not cryptographically pinned, because upstream does
    not publish checksums. Operators who want a frozen supply chain can set
-   `XPSIPHON_GITHUB_REF` to a specific tag.
+   `ZPSIPHON_GITHUB_REF` to a specific tag.
 5. **Runtime directories are defended against local attacks.** The data root
    defaults to `/tmp/psiphon` (world-writable parent), so the manager refuses
    to use a runtime directory that is not owned by the current user or is
@@ -92,7 +92,7 @@ real vulnerability:
 This project undergoes structured security reviews built on Google's
 **[Mantis](https://github.com/google/mantis)** methodology (threat model →
 plan → hunter pass → independent review → exploit reproduction → patch →
-re-attack → calibrated report). The pass completed for 2.1.0 raised seven
+re-attack → calibrated report). The pass completed for 2.2.0 raised seven
 findings — all reproduced where possible, all patched, and all covered by
 regression tests in `tests/` (see the `Security` section of the
 [CHANGELOG](CHANGELOG.md)). The full report is kept out of the repository;
@@ -120,7 +120,7 @@ These are deliberate, documented tradeoffs rather than oversights:
   trusted IPs through the firewall.
 - `chmod 600 /etc/psiphon/api-token` is enforced at creation; never copy the
   token into URLs or shell history.
-- Keep the server updated (`sudo xp update`); security fixes land in releases.
+- Keep the server updated (`sudo zp update`); security fixes land in releases.
 - The server does not need any inbound ports open for the tunnels to work —
   all proxy listeners are loopback-only. Only open ports if you deliberately
   want LAN/VPN peers to reach your proxies, and restrict the sources.

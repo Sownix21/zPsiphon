@@ -1,24 +1,24 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP_NAME="xpsiphon"
-SHORT_NAME="xp"
-VERSION="2.1.0"
-GITHUB_REPO="${XPSIPHON_GITHUB_REPO:-IzumiRain/xPsiphon}"
-GITHUB_REF="${XPSIPHON_GITHUB_REF:-main}"
+APP_NAME="zpsiphon"
+SHORT_NAME="zp"
+VERSION="2.2.0"
+GITHUB_REPO="${ZPSIPHON_GITHUB_REPO:-Sownix21/zPsiphon}"
+GITHUB_REF="${ZPSIPHON_GITHUB_REF:-main}"
 RAW_BASE="https://raw.githubusercontent.com/${GITHUB_REPO}/${GITHUB_REF}"
 INSTALLER_URL="${RAW_BASE}/install.sh"
 APP_URL="${RAW_BASE}/${APP_NAME}"
 PSIPHON_CORE_URL="https://raw.githubusercontent.com/Psiphon-Labs/psiphon-tunnel-core-binaries/master/linux/psiphon-tunnel-core-x86_64"
 
-INSTALL_PATH="${XPSIPHON_INSTALL_PATH:-/usr/local/bin/${APP_NAME}}"
-SHORT_PATH="${XPSIPHON_SHORT_PATH:-/usr/local/bin/${SHORT_NAME}}"
-PSIPHON_DIR="${XPSIPHON_PSIPHON_DIR:-/etc/psiphon}"
-PSIPHON_BIN="${XPSIPHON_BIN:-${PSIPHON_DIR}/psiphon-tunnel-core-x86_64}"
-CONFIG_DIR="${XPSIPHON_CONF_DIR:-${PSIPHON_DIR}/configs}"
-DATA_DIR="${XPSIPHON_DATA_DIR:-/tmp/psiphon}"
-LOG_DIR="${XPSIPHON_LOG_DIR:-/var/log/xpsiphon}"
-RUN_DIR="${XPSIPHON_RUN_DIR:-/run/xpsiphon}"
+INSTALL_PATH="${ZPSIPHON_INSTALL_PATH:-/usr/local/bin/${APP_NAME}}"
+SHORT_PATH="${ZPSIPHON_SHORT_PATH:-/usr/local/bin/${SHORT_NAME}}"
+PSIPHON_DIR="${ZPSIPHON_PSIPHON_DIR:-/etc/psiphon}"
+PSIPHON_BIN="${ZPSIPHON_BIN:-${PSIPHON_DIR}/psiphon-tunnel-core-x86_64}"
+CONFIG_DIR="${ZPSIPHON_CONF_DIR:-${PSIPHON_DIR}/configs}"
+DATA_DIR="${ZPSIPHON_DATA_DIR:-/tmp/psiphon}"
+LOG_DIR="${ZPSIPHON_LOG_DIR:-/var/log/zpsiphon}"
+RUN_DIR="${ZPSIPHON_RUN_DIR:-/run/zpsiphon}"
 
 copy_configs=1
 force_configs=0
@@ -35,9 +35,9 @@ banner() {
   local text pad left right
   printf '# %s\n' "${line}"
   for text in \
-    "xPsiphon Installer v${VERSION} - By IzumiRain" \
+    "zPsiphon Installer v${VERSION}" \
     "Psiphon core + AUTO/country configs + terminal panel" \
-    "https://github.com/IzumiRain/xPsiphon"
+    "https://github.com/Sownix21/zPsiphon"
   do
     pad=$((width - ${#text}))
     if (( pad < 0 )); then
@@ -54,7 +54,7 @@ banner() {
 usage() {
   banner
   cat <<USAGE
-xPsiphon bootstrap installer
+zPsiphon bootstrap installer
 
 Usage:
   bash <(curl -fsSL ${INSTALLER_URL}) [options]
@@ -65,8 +65,8 @@ Options:
   --force-configs     Overwrite existing generated configs
   --skip-psiphon      Do not install/download the Psiphon core binary
   --force-psiphon     Re-download the Psiphon core binary even if it exists
-  --enable-autostart  Enable xpsiphon.service after install
-  --offline           Install without network: use the xpsiphon script and the
+  --enable-autostart  Enable zpsiphon.service after install
+  --offline           Install without network: use the zpsiphon script and the
                       Psiphon binary placed next to this installer, and do not
                       run apt.
   -h, --help          Show this help
@@ -108,13 +108,13 @@ done
 
 if [[ "${EUID}" -ne 0 ]]; then
   if command -v sudo >/dev/null 2>&1; then
-    echo "[xPsiphon] Root privileges are required. Re-running installer with sudo..."
+    echo "[zPsiphon] Root privileges are required. Re-running installer with sudo..."
     if [[ -f "${BASH_SOURCE[0]}" && "${BASH_SOURCE[0]}" != /dev/fd/* ]]; then
       # Re-run this same file in place so bundled files (offline install) stay
       # reachable next to it.
       exec sudo bash "${BASH_SOURCE[0]}" "${original_args[@]}"
     fi
-    tmp_installer="$(mktemp)"
+    tmp_installer="$(mktemp -d)/install.sh"
     curl -fsSL "${INSTALLER_URL}" -o "${tmp_installer}"
     exec sudo bash "${tmp_installer}" "${original_args[@]}"
   fi
@@ -125,15 +125,15 @@ fi
 banner
 
 log() {
-  printf '\033[1;36m[xPsiphon]\033[0m %s\n' "$*"
+  printf '\033[1;36m[zPsiphon]\033[0m %s\n' "$*"
 }
 
 warn() {
-  printf '\033[1;33m[xPsiphon]\033[0m %s\n' "$*"
+  printf '\033[1;33m[zPsiphon]\033[0m %s\n' "$*"
 }
 
 fail() {
-  printf '\033[1;31m[xPsiphon]\033[0m %s\n' "$*" >&2
+  printf '\033[1;31m[zPsiphon]\033[0m %s\n' "$*" >&2
   exit 1
 }
 
@@ -146,7 +146,7 @@ source_dir() {
   cd -- "$(dirname -- "${BASH_SOURCE[0]}")" 2>/dev/null && pwd || pwd
 }
 
-# xPsiphon's Psiphon core binary is x86_64 only upstream, so fail early with a
+# zPsiphon's Psiphon core binary is x86_64 only upstream, so fail early with a
 # clear message instead of downloading a binary this machine cannot run.
 check_architecture() {
   local arch
@@ -155,7 +155,7 @@ check_architecture() {
     x86_64|amd64)
       ;;
     *)
-      fail "xPsiphon requires an x86_64 system (detected: ${arch}). Upstream Psiphon core binaries are built for x86_64 only."
+      fail "zPsiphon requires an x86_64 system (detected: ${arch}). Upstream Psiphon core binaries are built for x86_64 only."
       ;;
   esac
 }
@@ -184,10 +184,10 @@ verify_elf_binary() {
 }
 
 
-# xPsiphon needs Python 3.8+ (Path.unlink(missing_ok=) is 3.8, and
+# zPsiphon needs Python 3.8+ (Path.unlink(missing_ok=) is 3.8, and
 # dataclasses/from __future__ import annotations are 3.7+). Some distributions
 # still ship 3.6 as their `python3` (RHEL/AlmaLinux 8, openSUSE Leap 15, CentOS 7),
-# so "python3 exists" is not the same as "python3 can run xpsiphon".
+# so "python3 exists" is not the same as "python3 can run zpsiphon".
 python3_floor_ok() {
   command -v python3 >/dev/null 2>&1 || return 1
   python3 -c 'import sys; raise SystemExit(0 if sys.version_info[:2] >= (3, 8) else 1)' 2>/dev/null
@@ -298,7 +298,7 @@ install_packages() {
       ;;
     apk)
       # bash is required: this installer uses bash arrays and [[ ]]; Alpine ships
-      # ash only. procps provides the full process table xpsiphon reads.
+      # ash only. procps provides the full process table zpsiphon reads.
       apk add --no-cache bash ca-certificates procps "${names[@]}"
       ;;
     *)
@@ -350,7 +350,7 @@ pin_manager_shebang() {
 }
 
 # `sudo` on RHEL-family distros uses a secure_path without /usr/local/bin
-# (/sbin:/bin:/usr/sbin:/usr/bin), so the documented `sudo xp ...` commands
+# (/sbin:/bin:/usr/sbin:/usr/bin), so the documented `sudo zp ...` commands
 # would not find the manager there. Aliases in /usr/bin fix that on every
 # distribution without moving the install out of /usr/local/bin.
 install_sudo_aliases() {
@@ -518,6 +518,7 @@ locations = [
     ("LT",   1106, 8106),
     ("RS",   1107, 8107),
     ("SG",   1108, 8108),
+    ("BR",   1109, 8109),
 ]
 
 for code, socks_port, http_port in locations:
@@ -542,6 +543,13 @@ create_dirs() {
 }
 
 enable_service_if_requested() {
+  export ZPSIPHON_COMMAND="${INSTALL_PATH}" ZPSIPHON_CONF_DIR="${CONFIG_DIR}"
+  export ZPSIPHON_BIN="${PSIPHON_BIN}" ZPSIPHON_RUN_DIR="${RUN_DIR}"
+  export ZPSIPHON_LOG_DIR="${LOG_DIR}" ZPSIPHON_DATA_DIR="${DATA_DIR}"
+  # Hand over generated units before the old start-all service can run again.
+  if [[ -d /run/systemd/system ]] && need_command systemctl; then
+    "${INSTALL_PATH}" migrate-services
+  fi
   if [[ "${enable_autostart}" -ne 1 ]]; then
     return
   fi
@@ -584,25 +592,25 @@ enable_service_if_requested
 
 cat <<EOF
 
-$(printf '\033[1;32m[xPsiphon]\033[0m') Installation complete.
+$(printf '\033[1;32m[zPsiphon]\033[0m') Installation complete.
 
 Run:
-  xpsiphon
-  xp
+  zpsiphon
+  zp
 
 Useful commands:
-  xpsiphon doctor
-  xp locations
-  xpsiphon locations
-  sudo xpsiphon start AUTO
-  sudo xp start AUTO
-  sudo xpsiphon start all
-  sudo xpsiphon update
-  sudo xpsiphon uninstall
+  zpsiphon doctor
+  zp locations
+  zpsiphon locations
+  sudo zpsiphon start AUTO
+  sudo zp start AUTO
+  sudo zpsiphon start all
+  sudo zpsiphon update
+  sudo zpsiphon uninstall
 
-Optional HTTP API (controls xPsiphon from other apps):
-  sudo xpsiphon api start
-  xpsiphon api status
+Optional HTTP API (controls zPsiphon from other apps):
+  sudo zpsiphon api start
+  zpsiphon api status
 
 Ports:
   AUTO SOCKS: 127.0.0.1:1080
